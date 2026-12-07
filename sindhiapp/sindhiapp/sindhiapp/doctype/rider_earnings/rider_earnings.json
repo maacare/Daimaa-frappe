@@ -1,0 +1,326 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:RDR-{rider_id}-{YYYY}-{MM}-W{week_no}",
+ "creation": "2026-04-22 00:00:00.000000",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "engine": "InnoDB",
+ "istable": 0,
+ "field_order": [
+  "rider_section",
+  "rider_id",
+  "name_field",
+  "column_break_1",
+  "period_month",
+  "period_year",
+  "last_updated",
+  "week_filter",
+  "earnings_section",
+  "total_earnings",
+  "fixed_amount",
+  "column_break_2",
+  "incentives",
+  "distance_earnings",
+  "bonuses_section",
+  "ontime_bonus",
+  "shift_bonus",
+  "column_break_3",
+  "rating_bonus",
+  "refer_earn",
+  "deductions_section",
+  "deductions",
+  "deliveries_section",
+  "total_deliveries",
+  "column_break_4",
+  "today_deliveries",
+  "this_week_deliveries",
+  "delivery_details_section",
+  "delivery_table_html",
+  "payout_section",
+  "last_payout_date",
+  "last_payout_amount",
+  "column_break_5",
+  "net_payable",
+  "parent",
+  "parentfield",
+  "parenttype"
+ ],
+ "fields": [
+  {
+   "fieldname": "rider_section",
+   "fieldtype": "Section Break",
+   "label": "Rider Information"
+  },
+  {
+   "fieldname": "rider_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Rider ID",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "name_field",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "period_month",
+   "fieldtype": "Data",
+   "label": "Period Month"
+  },
+  {
+   "default": "Today",
+   "fieldname": "period_year",
+   "fieldtype": "Data",
+   "label": "Period Year"
+  },
+  {
+   "fieldname": "last_updated",
+   "fieldtype": "Datetime",
+   "label": "Last Updated"
+  },
+  {
+   "fieldname": "week_filter",
+   "fieldtype": "Select",
+   "label": "Week Filter",
+   "description": "Filter delivery details by payout week"
+  },
+  {
+   "fieldname": "week_no",
+   "fieldtype": "Int",
+   "label": "Week No",
+   "description": "ISO week number from tabDelivery_History (synced on save)"
+  },
+  {
+   "fieldname": "earnings_section",
+   "fieldtype": "Section Break",
+   "label": "Earnings Summary"
+  },
+  {
+   "fieldname": "total_earnings",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Earnings",
+   "precision": "2"
+  },
+  {
+   "fieldname": "fixed_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Fixed Amount",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "incentives",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Incentives",
+   "precision": "2"
+  },
+  {
+   "description": "Auto-calculated from distance × base pay per km",
+   "fieldname": "distance_earnings",
+   "fieldtype": "Currency",
+   "label": "Distance Earnings",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bonuses_section",
+   "fieldtype": "Section Break",
+   "label": "Bonuses"
+  },
+  {
+   "default": "0",
+   "fieldname": "ontime_bonus",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "On-time",
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "shift_bonus",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Shift Bonus",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "rating_bonus",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Rating/Bonus",
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "refer_earn",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Refer 7 Earn",
+   "precision": "2"
+  },
+  {
+   "fieldname": "deductions_section",
+   "fieldtype": "Section Break",
+   "label": "Deductions"
+  },
+  {
+   "default": "0",
+   "fieldname": "deductions",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Deductions",
+   "precision": "2"
+  },
+  {
+   "fieldname": "deliveries_section",
+   "fieldtype": "Section Break",
+   "label": "Deliveries"
+  },
+  {
+   "fieldname": "total_deliveries",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Deliveries"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Today's distance-based earnings",
+   "fieldname": "today_deliveries",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Today",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "description": "This week's distance-based earnings",
+   "fieldname": "this_week_deliveries",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "This Week",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "delivery_details_section",
+   "fieldtype": "Section Break",
+   "label": "Rider Earning - Delivery Details"
+  },
+  {
+   "fieldname": "delivery_table_html",
+   "fieldtype": "HTML",
+   "label": "Delivery Table",
+   "options": "<div id='delivery-table-container'>Loading deliveries...</div>"
+  },
+  {
+   "fieldname": "payout_section",
+   "fieldtype": "Section Break",
+   "label": "Payout Information"
+  },
+  {
+   "fieldname": "last_payout_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Last Payout"
+  },
+  {
+   "fieldname": "last_payout_amount",
+   "fieldtype": "Currency",
+   "label": "Last Payout Amount",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "net_payable",
+   "fieldtype": "Currency",
+   "label": "Net Payable",
+   "precision": "2"
+  },
+  {
+   "fieldname": "parent",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Parent"
+  },
+  {
+   "fieldname": "parentfield",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Parent Field"
+  },
+  {
+   "fieldname": "parenttype",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Parent Type"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-22 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Rider Earnings",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Administrator",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment QR Test</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f0f2f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      padding: 32px;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 16px;
+      outline: none;
+      transition: border 0.2s;
+    }
+    input:focus { border-color: #4f46e5; }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.88; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary { background: #4f46e5; color: #fff; }
+    .btn-danger  { background: #ef4444; color: #fff; margin-top: 10px; }
+    .btn-check   { background: #10b981; color: #fff; margin-top: 10px; }
+
+    /* ── QR Modal ── */
+    #qr-modal {
+      display: none;
+      margin-top: 28px;
+      border: 2px solid #4f46e5;
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      background: #fafafe;
+    }
+    #qr-modal.show { display: block; }
+
+    #qr-modal h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+    #qr-modal .amount-label {
+      font-size: 26px;
+      font-weight: 800;
+      color: #4f46e5;
+      margin-bottom: 16px;
+    }
+    #qr-img {
+      width: 220px;
+      height: 220px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      object-fit: contain;
+      margin-bottom: 16px;
+    }
+
+    .timer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    #timer {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ef4444;
+      font-variant-numeric: tabular-nums;
+    }
+    #timer.ok  { color: #10b981; }
+    #timer.warn { color: #f59e0b; }
+
+    #status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .badge-open     { background: #ede9fe; color: #4f46e5; }
+    .badge-paid     { background: #d1fae5; color: #065f46; }
+    .badge-expired  { background: #fee2e2; color: #991b1b; }
+    .badge-cancelled{ background: #f3f4f6; color: #374151; }
+
+    #poll-info {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: 6px;
+    }
+
+    /* ── Log ── */
+    #log {
+      margin-top: 24px;
+      background: #1e1e2e;
+      color: #a6e3a1;
+      border-radius: 10px;
+      padding: 16px;
+      font-family: "Fira Code", monospace;
+      font-size: 12px;
+      max-height: 260px;
+      overflow-y: auto;
+      display: none;
+    }
+    #log.show { display: block; }
+    #log .log-line { margin-bottom: 4px; line-height: 1.5; }
+    #log .log-err  { color: #f38ba8; }
+    #log .log-ok   { color: #a6e3a1; }
+    #log .log-info { color: #89dceb; }
+
+    /* ── Session info ── */
+    #session-info {
+      margin-top: 16px;
+      background: #f8f9ff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 12px;
+      color: #555;
+      word-break: break-all;
+      display: none;
+    }
+    #session-info.show { display: block; }
+    #session-info strong { color: #333; display: inline-block; min-width: 130px; }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #f0f0f0;
+      margin: 22px 0;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+
+  <h2>🧪 Payment QR Test</h2>
+  <p class="subtitle">Simulate rider tapping "Pay Online" on the Summary screen</p>
+
+  <!-- Inputs -->
+  <label>Order ID</label>
+  <input id="order-id" type="text" placeholder="e.g. ORD-26-06-02-0001" />
+
+  <label>Rider ID</label>
+  <input id="rider-id" type="text" placeholder="e.g. RIDER-26-04-08-0001" />
+
+  <label>Frappe API Token (key:secret)</label>
+  <input id="api-token" type="text" placeholder="e.g. abc123:xyz789" />
+
+  <button class="btn btn-primary" id="gen-btn" onclick="generateQR()">
+    Generate Payment QR
+  </button>
+
+  <!-- QR Modal area -->
+  <div id="qr-modal">
+    <h3>Collect Payment</h3>
+    <div class="amount-label" id="qr-amount">₹0</div>
+
+    <img id="qr-img" src="" alt="QR Code" />
+
+    <div class="timer-row">
+      <div>
+        <div style="font-size:11px;color:#888;margin-bottom:2px;">Time remaining</div>
+        <div id="timer" class="ok">10:00</div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:#888;margin-bottom:2px;">Status</div>
+        <span id="status-badge" class="badge-open">OPEN</span>
+      </div>
+    </div>
+
+    <p id="poll-info">Polling every 3 seconds...</p>
+
+    <button class="btn btn-check" onclick="checkStatusManual()">
+      Check Status Now
+    </button>
+    <button class="btn btn-danger" onclick="resetUI()">
+      Close / Reset
+    </button>
+  </div>
+
+  <!-- Session info -->
+  <div id="session-info">
+    <div><strong>Session ID:</strong> <span id="si-session"></span></div>
+    <div style="margin-top:4px"><strong>Expires At:</strong> <span id="si-expires"></span></div>
+    <div style="margin-top:4px"><strong>Amount (INR):</strong> <span id="si-amount"></span></div>
+    <div style="margin-top:4px"><strong>QR URL:</strong> <span id="si-url"></span></div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- Manual status check -->
+  <label>Manual Status Check (session ID)</label>
+  <input id="manual-session-id" type="text" placeholder="Paste session ID here" />
+  <button class="btn btn-check" style="background:#6366f1" onclick="checkStatusManual()">
+    Check Status
+  </button>
+
+  <!-- Log -->
+  <div id="log"></div>
+
+</div>
+
+<script>
+  // ── State ──────────────────────────────────────────────────────────────
+  let currentSessionId = null;
+  let pollInterval     = null;
+  let timerInterval    = null;
+  let expiresAt        = null;    // JS Date
+
+  // ── Helpers ────────────────────────────────────────────────────────────
+  function getBase() {
+    return window.location.origin;
+  }
+
+  function authHeader() {
+    let token = document.getElementById("api-token").value.trim();
+    if (!token) return "";
+    // If user pasted the full header value (e.g. "Token key:secret" or
+    // "Authorization: Token key:secret") use it as-is after stripping
+    // the "Authorization: " prefix if present.
+    token = token.replace(/^Authorization:\s*/i, "");
+    // If it already starts with "token " or "Token " don't double-wrap
+    if (/^token\s/i.test(token)) return token;
+    return `token ${token}`;
+  }
+
+  // Extract a human-readable error from any server response format.
+  // Handles: api_response() format, Frappe exception format, plain message.
+  function extractErr(json) {
+    // Our api_response() format: {status: false, message: "...", data: ...}
+    if (json.message && typeof json.message === "string") return json.message;
+    // Frappe exception format: {exc_type: "...", _server_messages: "[...]"}
+    if (json._server_messages) {
+      try {
+        const msgs = JSON.parse(json._server_messages);
+        const first = typeof msgs[0] === "string" ? JSON.parse(msgs[0]) : msgs[0];
+        return first.message || json.exc_type || "Server error";
+      } catch (_) {}
+    }
+    if (json.exc_type) return json.exc_type;
+    // Fallback: stringify first 300 chars so we can see what came back
+    return JSON.stringify(json).slice(0, 300);
+  }
+
+  function log(msg, type = "info") {
+    const el = document.getElementById("log");
+    el.classList.add("show");
+    const line = document.createElement("div");
+    line.className = `log-line log-${type}`;
+    const ts = new Date().toLocaleTimeString();
+    line.textContent = `[${ts}] ${msg}`;
+    el.appendChild(line);
+    el.scrollTop = el.scrollHeight;
+  }
+
+  function setStatusBadge(status) {
+    const badge = document.getElementById("status-badge");
+    badge.textContent = status;
+    badge.className = "badge-open";   // reset
+    const map = {
+      OPEN:      "badge-open",
+      PAID:      "badge-paid",
+      EXPIRED:   "badge-expired",
+      CANCELLED: "badge-cancelled"
+    };
+    badge.classList.add(map[status] || "badge-open");
+  }
+
+  // ── Timer ──────────────────────────────────────────────────────────────
+  function startTimer(expiresAtStr) {
+    // Parse "2026-06-02 10:10:00.000000" — replace space with T for Safari
+    expiresAt = new Date(expiresAtStr.replace(" ", "T"));
+    clearInterval(timerInterval);
+
+    timerInterval = setInterval(() => {
+      const remaining = Math.max(0, expiresAt - Date.now());
+      const mins = String(Math.floor(remaining / 60000)).padStart(2, "0");
+      const secs = String(Math.floor((remaining % 60000) / 1000)).padStart(2, "0");
+      const el = document.getElementById("timer");
+      el.textContent = `${mins}:${secs}`;
+
+      // colour coding
+      const secsLeft = remaining / 1000;
+      el.className = secsLeft > 300 ? "ok" : secsLeft > 60 ? "warn" : "";
+
+      if (remaining <= 0) {
+        clearInterval(timerInterval);
+        el.textContent = "00:00";
+      }
+    }, 1000);
+  }
+
+  // ── Polling ────────────────────────────────────────────────────────────
+  function startPolling(sessionId) {
+    clearInterval(pollInterval);
+    pollInterval = setInterval(() => pollStatus(sessionId), 3000);
+  }
+
+  async function pollStatus(sessionId) {
+    try {
+      const url = `${getBase()}/api/method/sindhiapp.rider.payment_qr_api.get_payment_status` +
+                  `?payment_session_id=${encodeURIComponent(sessionId)}`;
+      const resp = await fetch(url, {
+        credentials: "omit",
+        headers: { Authorization: authHeader() }
+      });
+      const json = await resp.json();
+      const data = json.message?.data || json.data || {};
+
+      const status = data.status || "OPEN";
+      setStatusBadge(status);
+
+      if (status === "PAID") {
+        clearInterval(pollInterval);
+        clearInterval(timerInterval);
+        document.getElementById("poll-info").textContent = "✅ Payment confirmed!";
+        log(`PAID — razorpay_payment_id: ${data.razorpay_payment_id}`, "ok");
+        return;
+      }
+      if (status === "EXPIRED") {
+        clearInterval(pollInterval);
+        clearInterval(timerInterval);
+        document.getElementById("poll-info").textContent = "⏱ QR expired. Close and retry.";
+        log("Session EXPIRED", "err");
+        return;
+      }
+    } catch (e) {
+      log(`Poll error: ${e.message}`, "err");
+    }
+  }
+
+  // ── Generate QR ────────────────────────────────────────────────────────
+  async function generateQR() {
+    const orderId  = document.getElementById("order-id").value.trim();
+    const riderId  = document.getElementById("rider-id").value.trim();
+
+    if (!orderId || !riderId) {
+      alert("Please enter both Order ID and Rider ID");
+      return;
+    }
+
+    const btn = document.getElementById("gen-btn");
+    btn.disabled  = true;
+    btn.textContent = "Generating…";
+    log(`Calling generate_order_payment_qr | order=${orderId} rider=${riderId}`, "info");
+
+    try {
+      const resp = await fetch(
+        `${getBase()}/api/method/sindhiapp.rider.payment_qr_api.generate_order_payment_qr`,
+        {
+          method      : "POST",
+          credentials : "omit",
+          headers     : {
+            "Content-Type" : "application/json",
+            "Authorization": authHeader()
+          },
+          body: JSON.stringify({ order_id: orderId, rider_id: riderId })
+        }
+      );
+      const json = await resp.json();
+
+      // api_response() returns a Werkzeug Response directly — no Frappe
+      // message wrapper. The JSON body IS the payload.
+      // Fallback: if somehow wrapped in json.message (object), unwrap it.
+      const payload = (json.message && typeof json.message === "object")
+                        ? json.message
+                        : json;
+      const data    = payload.data || {};
+
+      if (!payload.status) {
+        const errMsg = extractErr(json);
+        log(`Error: ${errMsg}`, "err");
+        alert(`Error: ${errMsg}`);
+        return;
+      }
+
+      log(`Session created: ${data.payment_session_id}`, "ok");
+      log(`Expires at: ${data.expires_at}`, "info");
+      log(`QR URL: ${data.qr_image_url}`, "info");
+
+      // ── Populate modal ─────────────────────────────────────────────────
+      currentSessionId = data.payment_session_id;
+
+      document.getElementById("qr-amount").textContent =
+        `₹${parseFloat(data.amount).toFixed(0)}`;
+
+      const imgSrc = data.qr_image_url.startsWith("http")
+        ? data.qr_image_url                      // Razorpay-hosted full URL
+        : `${getBase()}${data.qr_image_url}`;   // local /files/ fallback
+      document.getElementById("qr-img").src = imgSrc;
+      document.getElementById("poll-info").textContent = "Polling every 3 seconds…";
+      setStatusBadge("OPEN");
+
+      document.getElementById("qr-modal").classList.add("show");
+
+      // Session info box
+      document.getElementById("si-session").textContent  = data.payment_session_id;
+      document.getElementById("si-expires").textContent  = data.expires_at;
+      document.getElementById("si-amount").textContent   = data.amount;
+      document.getElementById("si-url").textContent      = imgSrc;
+      document.getElementById("session-info").classList.add("show");
+
+      // Pre-fill manual check field
+      document.getElementById("manual-session-id").value = data.payment_session_id;
+
+      startTimer(data.expires_at);
+      startPolling(data.payment_session_id);
+
+    } catch (e) {
+      log(`Request failed: ${e.message}`, "err");
+      alert(`Request failed: ${e.message}`);
+    } finally {
+      btn.disabled    = false;
+      btn.textContent = "Generate Payment QR";
+    }
+  }
+
+  // ── Manual check ───────────────────────────────────────────────────────
+  async function checkStatusManual() {
+    const sid = document.getElementById("manual-session-id").value.trim()
+             || currentSessionId;
+    if (!sid) { alert("Enter a session ID first"); return; }
+
+    log(`Manual status check for: ${sid}`, "info");
+    try {
+      const url = `${getBase()}/api/method/sindhiapp.rider.payment_qr_api.get_payment_status` +
+                  `?payment_session_id=${encodeURIComponent(sid)}`;
+      const resp = await fetch(url, {
+        credentials: "omit",
+        headers: { Authorization: authHeader() }
+      });
+      const json = await resp.json();
+      if (!resp.ok || json.exc_type) {
+        log(`Status check error: ${extractErr(json)}`, "err");
+        return;
+      }
+      const inner = (json.message && typeof json.message === "object") ? json.message : json;
+      const data = inner.data || {};
+      log(`Status: ${data.status} | paid_at: ${data.paid_at || "-"} | rzp_id: ${data.razorpay_payment_id || "-"}`,
+          data.status === "PAID" ? "ok" : "info");
+      setStatusBadge(data.status || "OPEN");
+    } catch (e) {
+      log(`Error: ${e.message}`, "err");
+    }
+  }
+
+  // ── Reset ──────────────────────────────────────────────────────────────
+  function resetUI() {
+    clearInterval(pollInterval);
+    clearInterval(timerInterval);
+    currentSessionId = null;
+    expiresAt        = null;
+
+    document.getElementById("qr-modal").classList.remove("show");
+    document.getElementById("session-info").classList.remove("show");
+    document.getElementById("timer").textContent = "10:00";
+    document.getElementById("timer").className = "ok";
+    setStatusBadge("OPEN");
+    document.getElementById("qr-img").src = "";
+    document.getElementById("poll-info").textContent = "Polling every 3 seconds…";
+  }
+</script>
+</body>
+</html>

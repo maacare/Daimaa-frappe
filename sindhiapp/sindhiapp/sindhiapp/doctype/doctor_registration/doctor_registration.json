@@ -1,0 +1,145 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{contact_no}",
+ "creation": "2022-10-18 12:07:05.063037",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "name1",
+  "contact_no",
+  "email_id",
+  "qualification",
+  "speciality",
+  "experience",
+  "column_break_7",
+  "fees",
+  "upload_the_doctors_photograph",
+  "upload_doctors_id_proof",
+  "section_break_11",
+  "clinic_timings",
+  "address_of_the_clinic",
+  "column_break_14",
+  "hospital_name",
+  "hospital_timings"
+ ],
+ "fields": [
+  {
+   "fieldname": "name1",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contact_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Contact No",
+   "options": "Phone",
+   "reqd": 1
+  },
+  {
+   "fieldname": "email_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Email ID",
+   "options": "Email",
+   "reqd": 1
+  },
+  {
+   "fieldname": "qualification",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Qualification ",
+   "reqd": 1
+  },
+  {
+   "fieldname": "speciality",
+   "fieldtype": "Data",
+   "label": "Speciality ",
+   "reqd": 1
+  },
+  {
+   "fieldname": "experience",
+   "fieldtype": "Data",
+   "label": "Experience ",
+   "reqd": 1
+  },
+  {
+   "fieldname": "address_of_the_clinic",
+   "fieldtype": "Small Text",
+   "label": " Address of the clinic "
+  },
+  {
+   "fieldname": "clinic_timings",
+   "fieldtype": "Data",
+   "label": "Clinic timings"
+  },
+  {
+   "fieldname": "hospital_name",
+   "fieldtype": "Data",
+   "label": "Hospital name"
+  },
+  {
+   "fieldname": "hospital_timings",
+   "fieldtype": "Data",
+   "label": "Hospital timings"
+  },
+  {
+   "fieldname": "fees",
+   "fieldtype": "Float",
+   "label": "Fees ",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "upload_the_doctors_photograph",
+   "fieldtype": "Attach Image",
+   "label": "Upload the doctor's photograph",
+   "reqd": 1
+  },
+  {
+   "fieldname": "upload_doctors_id_proof",
+   "fieldtype": "Attach Image",
+   "label": "Upload doctors id proof",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2022-10-18 12:16:42.093714",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Doctor Registration",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

@@ -1,0 +1,249 @@
+/* QR Attendance Dashboard Styles */
+
+.qr-dashboard-container {
+    padding: 20px;
+    background: #f9f9f9;
+    min-height: 100vh;
+}
+
+.qr-header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 20px;
+}
+
+.qr-header h1 {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.qr-header .description {
+    font-size: 16px;
+    color: #666;
+}
+
+.qr-main {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.qr-settings-box {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.qr-settings-box h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #333;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 10px;
+}
+
+.setting-item {
+    margin-bottom: 15px;
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 10px;
+}
+
+.setting-item label {
+    font-weight: bold;
+    color: #555;
+    font-size: 14px;
+}
+
+.setting-item span {
+    color: #333;
+    font-size: 14px;
+    padding: 5px 10px;
+    background: #f0f0f0;
+    border-radius: 4px;
+}
+
+.status-badge {
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.status-badge.active {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-badge.inactive {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-badge.none {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.status-badge.error {
+    background: #f5c6cb;
+    color: #721c24;
+}
+
+.qr-display-box {
+    background: white;
+    border-radius: 8px;
+    padding: 40px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-image-container {
+    margin-bottom: 30px;
+    text-align: center;
+    background: #f0f0f0;
+    padding: 30px;
+    border-radius: 8px;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-image {
+    max-width: 300px;
+    height: auto;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.qr-code-text {
+    font-size: 14px;
+    color: #666;
+    font-family: monospace;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+.btn-lg {
+    padding: 12px 30px;
+    font-size: 16px;
+    border-radius: 4px;
+    margin: 10px;
+    cursor: pointer;
+    border: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: #007bff;
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.qr-info {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.qr-info h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #333;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 10px;
+}
+
+.qr-info ul {
+    list-style: none;
+    padding: 0;
+}
+
+.qr-info li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    color: #555;
+    font-size: 15px;
+}
+
+.qr-info li:last-child {
+    border-bottom: none;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .qr-main {
+        grid-template-columns: 1fr;
+    }
+
+    .qr-settings-box {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .qr-settings-box h3 {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .qr-dashboard-container {
+        padding: 10px;
+    }
+
+    .qr-header h1 {
+        font-size: 22px;
+    }
+
+    .qr-display-box {
+        padding: 20px;
+    }
+
+    .qr-image-container {
+        min-height: 280px;
+        padding: 20px;
+    }
+
+    .qr-image {
+        max-width: 250px;
+    }
+
+    .btn-lg {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+}

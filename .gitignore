@@ -1,0 +1,8 @@
+.DS_Store
+*.pyc
+*.egg-info
+*.swp
+tags
+sindhiapp/docs/current
+# Google Cloud service account credentials
+/sindhiapp/sindhiapp/service.json

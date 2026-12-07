@@ -1,0 +1,156 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "REF-.#####",
+ "creation": "2026-03-27 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "referrer",
+  "referrer_customer",
+  "column_break_1",
+  "referee",
+  "referee_customer",
+  "section_break_status",
+  "status",
+  "order_status",
+  "column_break_2",
+  "first_order_id",
+  "reward_amount",
+  "referee_reward_amount",
+  "reward_given",
+  "referee_reward_given"
+ ],
+ "fields": [
+  {
+   "fieldname": "referrer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Referrer (User)",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "referrer_customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Referrer Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "referee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Referee (User)",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "referee_customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Referee Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "section_break_status",
+   "fieldtype": "Section Break",
+   "label": "Status & Reward"
+  },
+  {
+   "default": "Invited",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Referral Status",
+   "options": "Invited\nCompleted",
+   "reqd": 1
+  },
+  {
+   "default": "None",
+   "fieldname": "order_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Order Status",
+   "options": "None\nPlaced\nDelivered",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "first_order_id",
+   "fieldtype": "Link",
+   "label": "First Order",
+   "options": "Order"
+  },
+  {
+   "default": "0",
+   "fieldname": "reward_amount",
+   "fieldtype": "Currency",
+   "label": "Reward Amount",
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "referee_reward_amount",
+   "fieldtype": "Currency",
+   "label": "Referee Reward Amount",
+   "precision": "2",
+   "read_only": 1,
+   "description": "Reward amount for referee (new customer)"
+  },
+  {
+   "default": "0",
+   "fieldname": "reward_given",
+   "fieldtype": "Check",
+   "label": "Reward Given"
+  },
+  {
+   "default": "0",
+   "fieldname": "referee_reward_given",
+   "fieldtype": "Check",
+   "label": "Referee Reward Given",
+   "description": "Idempotency flag: prevents duplicate credit to referee"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-03-27 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Referral",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "All"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

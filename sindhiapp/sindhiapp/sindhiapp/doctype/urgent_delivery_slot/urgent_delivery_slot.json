@@ -1,0 +1,95 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{name1}-{available_days}",
+ "creation": "2023-06-23 10:32:25.130299",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "enable",
+  "available_days",
+  "name1",
+  "column_break_4",
+  "start_time",
+  "end_time",
+  "delivery_charge",
+  "section_break_pincodes",
+  "pincodes"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "enable",
+   "fieldtype": "Check",
+   "label": "Enable"
+  },
+  {
+   "fieldname": "available_days",
+   "fieldtype": "Select",
+   "label": "Available Days",
+   "options": "\nMon-Sat\nSunday"
+  },
+  {
+   "fieldname": "name1",
+   "fieldtype": "Data",
+   "label": "Time Label (e.g., 30 min)",
+   "description": "This text will be shown to users in the app"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Time",
+   "label": "Start Time"
+  },
+  {
+   "fieldname": "end_time",
+   "fieldtype": "Time",
+   "label": "End Time"
+  },
+  {
+   "fieldname": "delivery_charge",
+   "fieldtype": "Int",
+   "label": "Express Delivery Charge (₹)",
+   "description": "Amount charged for express/urgent delivery"
+  },
+  {
+   "fieldname": "section_break_pincodes",
+   "fieldtype": "Section Break",
+   "label": "Serviceable Pincodes"
+  },
+  {
+   "fieldname": "pincodes",
+   "fieldtype": "Table",
+   "label": "Pincodes",
+   "options": "Urgent Delivery Pincode",
+   "description": "Add pincodes where express delivery is available. Leave empty for all pincodes."
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-03-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Urgent Delivery Slot",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

@@ -1,0 +1,93 @@
+{
+ "actions": [],
+ "creation": "2026-04-10T10:00:00.000000",
+ "doctype": "DocType",
+ "document_type": "Setup",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "cache_key",
+  "data_type",
+  "cached_result",
+  "hit_count",
+  "last_hit_time",
+  "last_stored_time",
+  "created_timestamp"
+ ],
+ "fields": [
+  {
+   "fieldname": "cache_key",
+   "fieldtype": "Data",
+   "label": "Cache Key",
+   "reqd": 1,
+   "unique": 0
+  },
+  {
+   "fieldname": "data_type",
+   "fieldtype": "Select",
+   "label": "Data Type",
+   "options": "address\nautocomplete\nplace_details",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cached_result",
+   "fieldtype": "Long Text",
+   "label": "Cached Result (JSON)"
+  },
+  {
+   "fieldname": "hit_count",
+   "fieldtype": "Int",
+   "label": "Hit Count",
+   "default": "0"
+  },
+  {
+   "fieldname": "last_hit_time",
+   "fieldtype": "Datetime",
+   "label": "Last Hit Time"
+  },
+  {
+   "fieldname": "last_stored_time",
+   "fieldtype": "Datetime",
+   "label": "Last Stored Time"
+  },
+  {
+   "fieldname": "created_timestamp",
+   "fieldtype": "Datetime",
+   "label": "Created",
+   "read_only": 1
+  }
+ ],
+ "index_db_columns": [
+  "cache_key",
+  "data_type"
+ ],
+ "indexes": [
+  {
+   "fields": ["cache_key", "data_type"],
+   "name": "idx_cache_lookup"
+  }
+ ],
+ "links": [],
+ "modified": "2026-04-10T10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Google Geo Cache",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "read": 1,
+   "role": "System Manager",
+   "share": 0,
+   "submit": 0,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 0
+}

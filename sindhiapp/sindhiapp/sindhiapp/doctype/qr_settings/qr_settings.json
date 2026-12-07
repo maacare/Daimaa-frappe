@@ -1,0 +1,129 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "autoname": "QR-SETTINGS-001",
+  "creation": "2026-04-15 00:00:00.000000",
+  "doctype": "DocType",
+  "editable_grid": 0,
+  "engine": "InnoDB",
+  "field_order": [
+    "settings_section",
+    "qr_interval_minutes",
+    "qr_start_time",
+    "qr_end_time",
+    "is_qr_active_today",
+    "qr_valid_from",
+    "qr_valid_until",
+    "rider_delivery_section",
+    "qr_required",
+    "max_orders_per_rider",
+    "max_cash_per_rider"
+  ],
+  "fields": [
+    {
+      "fieldname": "settings_section",
+      "fieldtype": "Section Break",
+      "label": "QR Attendance Settings"
+    },
+    {
+      "fieldname": "qr_interval_minutes",
+      "fieldtype": "Int",
+      "label": "QR Rotation Interval (Minutes)",
+      "default": 1,
+      "reqd": 1,
+      "description": "How often QR code rotates (in minutes)"
+    },
+    {
+      "fieldname": "qr_start_time",
+      "fieldtype": "Time",
+      "label": "QR Start Time",
+      "default": "08:00",
+      "reqd": 1,
+      "description": "Time when QR scanning becomes available"
+    },
+    {
+      "fieldname": "qr_end_time",
+      "fieldtype": "Time",
+      "label": "QR End Time",
+      "default": "20:00",
+      "reqd": 1,
+      "description": "Time when QR scanning stops"
+    },
+    {
+      "fieldname": "is_qr_active_today",
+      "fieldtype": "Check",
+      "label": "QR Active Today",
+      "default": 1,
+      "read_only": 0,
+      "description": "Check to enable QR generation for today"
+    },
+    {
+      "fieldname": "qr_valid_from",
+      "fieldtype": "Datetime",
+      "label": "Current QR Valid From",
+      "read_only": 1
+    },
+    {
+      "fieldname": "qr_valid_until",
+      "fieldtype": "Datetime",
+      "label": "Current QR Valid Until",
+      "read_only": 1
+    },
+    {
+      "fieldname": "rider_delivery_section",
+      "fieldtype": "Section Break",
+      "label": "Rider Delivery Settings"
+    },
+    {
+      "fieldname": "qr_required",
+      "fieldtype": "Check",
+      "label": "Require QR Scan For Attendance",
+      "default": "0",
+      "description": "OFF: riders become available by switching their toggle ON (no QR scan). ON: old QR behaviour."
+    },
+    {
+      "fieldname": "max_orders_per_rider",
+      "fieldtype": "Int",
+      "label": "Max Orders Per Rider",
+      "default": "20",
+      "description": "Maximum open orders (assigned / out for delivery) a rider can hold at once. Set 1 for single-order mode."
+    },
+    {
+      "fieldname": "max_cash_per_rider",
+      "fieldtype": "Currency",
+      "label": "Max Cash Per Rider (Rs)",
+      "default": "60000",
+      "description": "Collected-but-not-submitted cash plus open COD orders. Rider is not offered a COD order that would exceed it. 0 = no limit."
+    }
+  ],
+  "index_web_pages_for_search": 0,
+  "is_submittable": 0,
+  "issingle": 1,
+  "links": [],
+  "modified": "2026-11-16 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Sindhiapp",
+  "name": "QR Settings",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "read": 1,
+      "role": "All"
+    }
+  ],
+  "track_changes": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

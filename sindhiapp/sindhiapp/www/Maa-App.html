@@ -1,0 +1,15 @@
+<!-- <script>
+    
+      location.replace("https://play.google.com/store/apps/details?id=com.maasindhiapp.com")
+  
+</script> -->
+
+<script>
+      if(navigator.userAgent.match(/Android/i))
+      {
+         window.location.href = "https://play.google.com/store/apps/details?id=com.maasindhiapp.com";
+      }
+      else if(!!navigator.platform &&/iPad|iPhone|iPod/.test(navigator.platform)){
+         window.location.href = "https://apps.apple.com/us/app/maa-health-and-care/id6446773121";
+      }
+   </script>

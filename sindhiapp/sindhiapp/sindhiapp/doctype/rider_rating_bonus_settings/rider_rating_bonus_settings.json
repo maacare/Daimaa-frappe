@@ -1,0 +1,102 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "RATING-BONUS-.#####",
+ "creation": "2026-04-14 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "settings_section",
+  "minimum_rating",
+  "bonus_formula",
+  "column_break_1",
+  "bonus_multiplier",
+  "is_active"
+ ],
+ "fields": [
+  {
+   "fieldname": "settings_section",
+   "fieldtype": "Section Break",
+   "label": "Customer Rating Bonus Settings"
+  },
+  {
+   "default": "4",
+   "description": "Minimum rating required to earn bonus",
+   "fieldname": "minimum_rating",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Minimum Rating",
+   "precision": "1",
+   "reqd": 1
+  },
+  {
+   "default": "Overall Rating × Number of Reviews",
+   "description": "Formula used to calculate rating bonus",
+   "fieldname": "bonus_formula",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Bonus Formula",
+   "options": "Overall Rating × Number of Reviews\nFixed Amount per Review\nPercentage of Delivery Pay",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "10",
+   "description": "Multiplier used in the formula calculation",
+   "fieldname": "bonus_multiplier",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Bonus Multiplier",
+   "precision": "2"
+  },
+  {
+   "default": "1",
+   "description": "Only one settings can be active at a time",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Is Active"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-04-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Rider Rating Bonus Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Administrator",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "minimum_rating",
+ "track_changes": 1
+}

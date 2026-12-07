@@ -1,0 +1,111 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "ONTIME-BONUS-.#####",
+ "creation": "2026-04-14 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "settings_section",
+  "bonus_per_delivery",
+  "time_limit_minutes",
+  "column_break_1",
+  "max_distance_km",
+  "is_enabled",
+  "is_active"
+ ],
+ "fields": [
+  {
+   "fieldname": "settings_section",
+   "fieldtype": "Section Break",
+   "label": "On-Time Delivery Bonus Settings"
+  },
+  {
+   "default": "5",
+   "description": "Bonus amount per on-time delivery",
+   "fieldname": "bonus_per_delivery",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Bonus per Delivery",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "default": "30",
+   "description": "Delivery must be completed within this time (in minutes)",
+   "fieldname": "time_limit_minutes",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Time Limit (minutes)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "10",
+   "description": "Only applicable for deliveries within this distance",
+   "fieldname": "max_distance_km",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Max Distance (KM)",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "description": "Enable or disable on-time bonus",
+   "fieldname": "is_enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Enabled"
+  },
+  {
+   "default": "1",
+   "description": "Only one settings can be active at a time",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Is Active"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-04-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Rider Ontime Bonus Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Administrator",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "bonus_per_delivery",
+ "track_changes": 1
+}

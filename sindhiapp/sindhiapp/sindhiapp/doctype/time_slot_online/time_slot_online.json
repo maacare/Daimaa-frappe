@@ -1,0 +1,53 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2022-10-28 17:57:55.718894",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "start_time",
+  "end_time",
+  "time",
+  "indications"
+ ],
+ "fields": [
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Start Time"
+  },
+  {
+   "fieldname": "end_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "End Time"
+  },
+  {
+   "fieldname": "time",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Time",
+   "options": "\n1 - 2\n2 - 3\n3 - 4\n4 - 5\n5 - 6\n6 - 7\n7 - 8\n8 - 9\n9 - 10\n10 - 11\n11 - 12\n12 - 1"
+  },
+  {
+   "fieldname": "indications",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": " Indications",
+   "options": "\nAM\nPM"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2023-05-17 15:33:44.940842",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Time Slot Online",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

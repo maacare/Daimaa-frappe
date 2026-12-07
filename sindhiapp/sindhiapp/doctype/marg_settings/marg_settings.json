@@ -1,0 +1,101 @@
+{
+ "actions": [],
+ "creation": "2026-06-05 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "api_url",
+  "company_code",
+  "marg_id",
+  "decryption_key",
+  "default_party_code",
+  "salesman_id",
+  "sync_section",
+  "last_marg_sync",
+  "last_dispatch_sync"
+ ],
+ "fields": [
+  {
+   "default": "https://corporate.margerp.com/api/eOnlineData",
+   "fieldname": "api_url",
+   "fieldtype": "Data",
+   "label": "Marg API Base URL",
+   "reqd": 1
+  },
+  {
+   "description": "CompanyCode sent with every Marg API call.",
+   "fieldname": "company_code",
+   "fieldtype": "Data",
+   "label": "Company Code",
+   "reqd": 1
+  },
+  {
+   "description": "MargID sent with every Marg API call.",
+   "fieldname": "marg_id",
+   "fieldtype": "Data",
+   "label": "Marg ID",
+   "reqd": 1
+  },
+  {
+   "description": "AES-128 key used to decrypt Marg API responses. Keep confidential.",
+   "fieldname": "decryption_key",
+   "fieldtype": "Password",
+   "label": "Decryption Key",
+   "reqd": 1
+  },
+  {
+   "description": "Generic Marg Partycode used for B2C orders. Leave blank if each customer has a code.",
+   "fieldname": "default_party_code",
+   "fieldtype": "Data",
+   "label": "Default Party Code (B2C)"
+  },
+  {
+   "default": "001",
+   "description": "SalesmanID for LiveOrderDispatchStatus2017.",
+   "fieldname": "salesman_id",
+   "fieldtype": "Data",
+   "label": "Salesman ID"
+  },
+  {
+   "fieldname": "sync_section",
+   "fieldtype": "Section Break",
+   "label": "Sync State (managed by cron)"
+  },
+  {
+   "description": "Automatically updated by the product sync cron. Do not edit.",
+   "fieldname": "last_marg_sync",
+   "fieldtype": "Datetime",
+   "label": "Last Product Sync",
+   "read_only": 1
+  },
+  {
+   "description": "Automatically updated by the dispatch status cron. Do not edit.",
+   "fieldname": "last_dispatch_sync",
+   "fieldtype": "Datetime",
+   "label": "Last Dispatch Sync",
+   "read_only": 1
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-06-05 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Marg Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

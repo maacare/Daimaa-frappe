@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get in Touch – Maa Health &amp; Care</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #f0f4f8;
+      color: #1a1a2e;
+      min-height: 100vh;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      background: #1b5e20;
+      color: #fff;
+      text-align: center;
+      padding: 20px 16px;
+    }
+    .topbar h1 { font-size: 1.4rem; font-weight: 700; }
+    .topbar p  { margin-top: 5px; font-size: 0.82rem; opacity: 0.85; }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 440px;
+      margin: 36px auto 60px;
+      padding: 0 16px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+      padding: 32px 28px 36px;
+    }
+    @media (max-width: 480px) {
+      .card { padding: 24px 18px 28px; }
+    }
+
+    /* ── Card header ── */
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-align: center;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+    .card-sub {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #777;
+      line-height: 1.5;
+      margin-bottom: 4px;
+    }
+    .card-sub2 {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #aaa;
+      margin-bottom: 24px;
+    }
+
+    /* ── Input group ── */
+    .field {
+      display: flex;
+      align-items: center;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      background: #fafafa;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field:focus-within {
+      border-color: #1b5e20;
+      box-shadow: 0 0 0 3px rgba(27,94,32,0.10);
+      background: #fff;
+    }
+    .field-icon {
+      font-size: 1.1rem;
+      margin-right: 10px;
+      color: #9e9e9e;
+      flex-shrink: 0;
+    }
+    .field input,
+    .field textarea {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 0.95rem;
+      color: #1a1a2e;
+      outline: none;
+      resize: none;
+      font-family: inherit;
+    }
+    .field input::placeholder,
+    .field textarea::placeholder { color: #bbb; }
+    .field textarea {
+      min-height: 80px;
+      line-height: 1.5;
+    }
+
+    /* ── Error ── */
+    .msg-error {
+      padding: 10px 14px;
+      background: #fde8e8;
+      border: 1px solid #f5c6c6;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      color: #c0392b;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .msg-error.show { display: block; }
+
+    /* ── Submit button ── */
+    .btn-submit {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      background: #1b5e20;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 4px;
+    }
+    .btn-submit:hover    { background: #145218; }
+    .btn-submit:disabled { background: #a5d6a7; cursor: not-allowed; }
+
+    /* ── Success ── */
+    .success-box {
+      display: none;
+      text-align: center;
+      padding: 20px 10px;
+    }
+    .success-box .s-icon { font-size: 3rem; }
+    .success-box h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #1b5e20;
+      margin: 14px 0 6px;
+    }
+    .success-box p {
+      font-size: 0.88rem;
+      color: #666;
+      line-height: 1.55;
+    }
+
+    /* ── Spinner ── */
+    .spinner {
+      display: inline-block;
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <h1>Get in Touch</h1>
+    <p>Maa Health &amp; Care – Rider Support</p>
+  </div>
+
+  <div class="container">
+    <div class="card">
+
+      <!-- Header -->
+      <div class="card-title">Get in Touch</div>
+      <div class="card-sub">We care – Please share your concern</div>
+      <div class="card-sub2">We usually reply in 48 hours</div>
+
+      <!-- Form -->
+      <div id="contactForm">
+
+        <div class="field">
+          <span class="field-icon">👤</span>
+          <input type="text" id="fullName" placeholder="Enter Your Name" maxlength="140">
+        </div>
+
+        <div class="field">
+          <span class="field-icon">📞</span>
+          <input type="tel" id="phone" placeholder="Enter Your Phone Number" maxlength="10">
+        </div>
+
+        <div class="field">
+          <span class="field-icon">✉️</span>
+          <input type="email" id="email" placeholder="Enter Your Email (optional)" maxlength="254">
+        </div>
+
+        <div class="field">
+          <span class="field-icon">💬</span>
+          <textarea id="message" placeholder="Write your concern here..." maxlength="1000"></textarea>
+        </div>
+
+        <div class="msg-error" id="formError"></div>
+
+        <button class="btn-submit" id="btnSubmit" onclick="submitForm()">SUBMIT</button>
+
+      </div>
+
+      <!-- Success state -->
+      <div class="success-box" id="successBox">
+        <div class="s-icon">✅</div>
+        <h3>Message Sent!</h3>
+        <p>Thank you for reaching out.<br>We usually reply within 48 hours.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const BASE = window.location.origin;
+
+    async function submitForm() {
+      const fullName = document.getElementById("fullName").value.trim();
+      const phone    = document.getElementById("phone").value.trim();
+      const email    = document.getElementById("email").value.trim();
+      const message  = document.getElementById("message").value.trim();
+
+      hideError();
+
+      // Client-side validation
+      if (!fullName) {
+        return showError("Please enter your name.");
+      }
+      if (!phone || !/^\d{10}$/.test(phone)) {
+        return showError("Please enter a valid 10-digit phone number.");
+      }
+      if (!message) {
+        return showError("Please write your concern / message.");
+      }
+
+      setLoading(true);
+
+      try {
+        const params = new URLSearchParams({
+          full_name: fullName,
+          phone:     phone,
+          email:     email,
+          message:   message
+        });
+
+        const res  = await fetch(
+          `${BASE}/api/method/sindhiapp.rider.rider_api.save_rider_contact_us?${params.toString()}`,
+          { method: "GET", headers: { "Accept": "application/json" } }
+        );
+        const data = await res.json();
+        const msg  = data.message || {};
+
+        if (msg.status === true) {
+          document.getElementById("contactForm").style.display = "none";
+          document.getElementById("successBox").style.display  = "block";
+        } else {
+          showError(msg.message || "Something went wrong. Please try again.");
+          setLoading(false);
+        }
+
+      } catch(e) {
+        showError("Network error. Please check your connection and try again.");
+        setLoading(false);
+      }
+    }
+
+    function showError(msg) {
+      const el = document.getElementById("formError");
+      el.textContent = msg;
+      el.classList.add("show");
+    }
+    function hideError() {
+      const el = document.getElementById("formError");
+      el.textContent = "";
+      el.classList.remove("show");
+    }
+    function setLoading(on) {
+      const btn = document.getElementById("btnSubmit");
+      btn.disabled = on;
+      btn.innerHTML = on
+        ? '<span class="spinner"></span>Submitting...'
+        : "SUBMIT";
+    }
+
+    // Enter key submits on single-line inputs
+    ["fullName","phone","email"].forEach(id => {
+      document.getElementById(id).addEventListener("keydown", function(e) {
+        if (e.key === "Enter") submitForm();
+      });
+    });
+  </script>
+
+</body>
+</html>

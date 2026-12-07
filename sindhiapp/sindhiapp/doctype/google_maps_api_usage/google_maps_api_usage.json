@@ -1,0 +1,88 @@
+{
+ "actions": [],
+ "creation": "2026-04-10T10:00:00.000000",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "api_type",
+  "cache_source",
+  "user_id",
+  "cost_units",
+  "timestamp"
+ ],
+ "fields": [
+  {
+   "fieldname": "api_type",
+   "fieldtype": "Select",
+   "label": "API Type",
+   "options": "reverse_geocoding\nplace_autocomplete\nplace_details",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cache_source",
+   "fieldtype": "Select",
+   "label": "Cache Source",
+   "options": "google\nredis_cache\ndb_cache",
+   "reqd": 1
+  },
+  {
+   "fieldname": "user_id",
+   "fieldtype": "Data",
+   "label": "User ID"
+  },
+  {
+   "fieldname": "cost_units",
+   "fieldtype": "Int",
+   "label": "Cost Units (Google API)",
+   "default": "0",
+   "help": "Reverse Geocoding=5, Autocomplete=2, Place Details=1"
+  },
+  {
+   "fieldname": "timestamp",
+   "fieldtype": "Datetime",
+   "label": "Timestamp",
+   "read_only": 1,
+   "default": "now"
+  }
+ ],
+ "index_db_columns": [
+  "api_type",
+  "cache_source",
+  "user_id"
+ ],
+ "indexes": [
+  {
+   "fields": ["api_type", "cache_source"],
+   "name": "idx_api_cache_source"
+  },
+  {
+   "fields": ["user_id"],
+   "name": "idx_user_id"
+  }
+ ],
+ "links": [],
+ "modified": "2026-04-10T10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Google Maps API Usage",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "read": 1,
+   "role": "System Manager",
+   "share": 0,
+   "submit": 0,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 0
+}

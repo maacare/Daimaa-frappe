@@ -1,0 +1,130 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:PAYOUT-SCH-{######}",
+ "creation": "2026-04-22 00:00:00.000000",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "engine": "InnoDB",
+ "issingle": 0,
+ "field_order": [
+  "schedule_section",
+  "week_start_day",
+  "week_end_day",
+  "column_break_1",
+  "payout_start_time",
+  "payout_end_time",
+  "processing_section",
+  "processing_month",
+  "auto_process_enabled",
+  "column_break_2",
+  "last_processed_date",
+  "next_processing_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "schedule_section",
+   "fieldtype": "Section Break",
+   "label": "Payout Schedule Settings"
+  },
+  {
+   "fieldname": "week_start_day",
+   "fieldtype": "Select",
+   "label": "Week Start Day",
+   "options": "Monday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday",
+   "default": "Monday",
+   "reqd": 1,
+   "description": "First day of the payout week"
+  },
+  {
+   "fieldname": "week_end_day",
+   "fieldtype": "Select",
+   "label": "Week End Day",
+   "options": "Monday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday",
+   "default": "Sunday",
+   "reqd": 1,
+   "description": "Last day of the payout week"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payout_start_time",
+   "fieldtype": "Time",
+   "label": "Payout Start Time",
+   "default": "00:00:00",
+   "reqd": 1,
+   "description": "Time when payout period starts"
+  },
+  {
+   "fieldname": "payout_end_time",
+   "fieldtype": "Time",
+   "label": "Payout End Time",
+   "default": "23:59:59",
+   "reqd": 1,
+   "description": "Time when payout period ends"
+  },
+  {
+   "fieldname": "processing_section",
+   "fieldtype": "Section Break",
+   "label": "Processing Settings"
+  },
+  {
+   "fieldname": "processing_month",
+   "fieldtype": "Select",
+   "label": "Processing Month",
+   "options": "January\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember",
+   "description": "Month for payout processing"
+  },
+  {
+   "fieldname": "auto_process_enabled",
+   "fieldtype": "Check",
+   "label": "Enable Auto Processing",
+   "default": 0,
+   "description": "Automatically process payouts based on schedule"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_processed_date",
+   "fieldtype": "Datetime",
+   "label": "Last Processed Date",
+   "read_only": 1,
+   "description": "Last time payouts were processed"
+  },
+  {
+   "fieldname": "next_processing_date",
+   "fieldtype": "Datetime",
+   "label": "Next Processing Date",
+   "read_only": 1,
+   "description": "Next scheduled payout processing"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-22 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "sindhiapp",
+ "name": "Payout Schedule Settings",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

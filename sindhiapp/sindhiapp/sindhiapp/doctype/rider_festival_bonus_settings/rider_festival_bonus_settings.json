@@ -1,0 +1,102 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "FESTIVAL-BONUS-.#####",
+ "creation": "2026-04-14 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "settings_section",
+  "selected_festivals",
+  "festivals_list",
+  "festivals_data",
+  "column_break_1",
+  "double_incentives",
+  "is_active"
+ ],
+ "fields": [
+  {
+   "fieldname": "settings_section",
+   "fieldtype": "Section Break",
+   "label": "Festival Bonus Settings"
+  },
+  {
+   "default": "[\"Diwali\", \"Holi\", \"Rainy Day\", \"New Year\", \"Christmas\"]",
+   "description": "JSON array of selected festival names",
+   "fieldname": "selected_festivals",
+   "fieldtype": "Small Text",
+   "label": "Selected Festivals"
+  },
+  {
+   "default": "[\"Diwali\", \"Holi\", \"Rainy Day\", \"New Year\", \"Christmas\"]",
+   "description": "JSON array of all available festivals",
+   "fieldname": "festivals_list",
+   "fieldtype": "Small Text",
+   "label": "Available Festivals"
+  },
+  {
+   "default": "[]",
+   "description": "JSON array of festival objects with full details (name, date, multiplier, base_pay_forward, base_pay_return)",
+   "fieldname": "festivals_data",
+   "fieldtype": "Long Text",
+   "label": "Festivals Data"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "description": "Enable double incentives on festival days",
+   "fieldname": "double_incentives",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Double Incentives"
+  },
+  {
+   "default": "1",
+   "description": "Only one settings can be active at a time",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Is Active"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-04-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Rider Festival Bonus Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Administrator",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

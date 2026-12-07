@@ -1,0 +1,551 @@
+/* Payout Management - Clean Design */
+
+.payout-container {
+    padding: 20px;
+    background: #fff;
+    min-height: calc(100vh - 60px);
+}
+
+/* Header */
+.payout-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.payout-header h3 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+    color: #1f2937;
+}
+
+.payout-header .text-muted {
+    font-size: 13px;
+    margin: 0;
+}
+
+.header-right {
+    display: flex;
+    gap: 10px;
+}
+
+.header-right .btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+.header-right .btn-default {
+    background: #fff;
+    border: 1px solid #d1d5db;
+    color: #374151;
+}
+
+.header-right .btn-default:hover {
+    background: #f3f4f6;
+}
+
+.header-right .btn-primary {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: #fff;
+}
+
+.header-right .btn-primary:hover {
+    background: #2563eb;
+}
+
+/* Search */
+.search-section {
+    margin-bottom: 15px;
+}
+
+.search-box {
+    position: relative;
+    max-width: 400px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+}
+
+.search-box .search-input {
+    padding-left: 38px;
+    height: 40px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.search-box .search-input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Filters */
+.filters-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+    padding: 15px;
+    background: #f9fafb;
+    border-radius: 8px;
+}
+
+.filters-section .form-control {
+    width: auto;
+    min-width: 150px;
+    height: 38px;
+    font-size: 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+}
+
+.filters-section .clear-btn {
+    color: #6b7280;
+    padding: 8px 12px;
+}
+
+/* Table */
+.table-container {
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.payout-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.payout-table thead {
+    background: #f9fafb;
+}
+
+.payout-table th {
+    padding: 12px 10px;
+    text-align: left;
+    font-weight: 600;
+    color: #374151;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+.payout-table th.sortable {
+    cursor: pointer;
+}
+
+.payout-table th.sortable:hover {
+    background: #f3f4f6;
+}
+
+.payout-table th i {
+    margin-left: 4px;
+    font-size: 11px;
+}
+
+.payout-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #f3f4f6;
+    color: #1f2937;
+}
+
+.payout-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+.payout-table .text-right {
+    text-align: right;
+}
+
+.payout-table .text-center {
+    text-align: center;
+}
+
+.payout-table .text-danger {
+    color: #dc2626;
+}
+
+.payout-table .text-primary {
+    color: #2563eb;
+}
+
+.payout-table .font-weight-bold {
+    font-weight: 600;
+}
+
+/* Status Badge */
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* View Link */
+.view-btn {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.view-btn:hover {
+    text-decoration: underline;
+}
+
+/* Pagination */
+.pagination-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.page-info {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.page-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.page-controls .btn {
+    padding: 6px 12px;
+    font-size: 13px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    border-radius: 6px;
+}
+
+.page-controls .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.page-num {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+/* Dialog Styles */
+.total-row, .net-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: #f9fafb;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+.total-row span:first-child, .net-row span:first-child {
+    font-weight: 500;
+    color: #374151;
+}
+
+.total-val, .net-val {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+/* View Dialog */
+.view-payout .section {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.view-payout .section:last-child {
+    border-bottom: none;
+}
+
+.view-payout .section h5 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b7280;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.view-payout .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.view-payout .grid > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.view-payout .grid label {
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 4px;
+}
+
+.view-payout .grid span {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1f2937;
+}
+
+.view-payout .section.highlight {
+    background: #f0f9ff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #bae6fd;
+}
+
+.view-payout .grid .large span {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .payout-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .header-right {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    
+    .filters-section {
+        flex-direction: column;
+    }
+    
+    .filters-section .form-control {
+        width: 100%;
+    }
+    
+    .pagination-section {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .view-payout .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Inline Add Deduction Section */
+.add-deduction-section {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.add-deduction-toggle {
+    text-align: right;
+}
+
+.toggle-deduction-btn {
+    color: #3b82f6;
+    font-weight: 500;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.toggle-deduction-btn:hover {
+    text-decoration: underline;
+    color: #2563eb;
+}
+
+.add-deduction-form {
+    margin-top: 15px;
+    padding: 20px;
+    background: #f9fafb;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.add-deduction-form .form-group {
+    margin-bottom: 15px;
+}
+
+.add-deduction-form .form-group:last-of-type {
+    margin-bottom: 20px;
+}
+
+.add-deduction-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+.add-deduction-form .form-control {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    transition: border-color 0.15s ease;
+}
+
+.add-deduction-form .form-control:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.add-deduction-form textarea.form-control {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.add-deduction-form .form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.add-deduction-form .btn {
+    padding: 8px 20px;
+    font-size: 13px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.add-deduction-form .btn-primary {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: #fff;
+}
+
+.add-deduction-form .btn-primary:hover {
+    background: #2563eb;
+}
+
+.add-deduction-form .btn-default {
+    background: #fff;
+    border: 1px solid #d1d5db;
+    color: #374151;
+}
+
+.add-deduction-form .btn-default:hover {
+    background: #f3f4f6;
+}
+
+/* Status Dropdown in View Dialog */
+.status-dropdown {
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.status-dropdown:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.status-dropdown:hover {
+    border-color: #9ca3af;
+}
+
+/* Activity Logs Section */
+.activity-logs-section {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 16px;
+    border-left: 3px solid #6c757d;
+}
+
+.activity-logs-timeline {
+    position: relative;
+}
+
+.activity-logs-timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 20px;
+    bottom: 20px;
+    width: 2px;
+    background: #dee2e6;
+}
+
+.activity-log-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 0;
+    position: relative;
+}
+
+.activity-log-item:not(:last-child) {
+    border-bottom: none;
+}
+
+.activity-log-item .activity-icon {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 50%;
+    flex-shrink: 0;
+    z-index: 1;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.activity-log-item .activity-icon i {
+    font-size: 12px;
+}
+
+.activity-log-item .activity-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    padding-top: 3px;
+}
+
+.activity-log-item .activity-message {
+    font-size: 13px;
+    color: #495057;
+}
+
+.activity-log-item .activity-details {
+    font-size: 11px;
+    color: #6c757d;
+}
+
+.activity-log-item.empty-activity {
+    color: #6c757d;
+    font-style: italic;
+}
+
+.activity-log-item.empty-activity .activity-text {
+    padding-top: 3px;
+}
