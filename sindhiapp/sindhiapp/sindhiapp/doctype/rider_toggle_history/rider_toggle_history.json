@@ -1,0 +1,98 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "autoname": "RTHIST-.YY.MM.DD.-.#####",
+  "creation": "2026-04-15 16:53:00.000000",
+  "custom": 0,
+  "db_table_name": "tabrider_toggle_history",
+  "docstatus": 0,
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "rider_id",
+    "toggle_date",
+    "toggle_state",
+    "toggled_at",
+    "is_on",
+    "is_off"
+  ],
+  "fields": [
+    {
+      "fieldname": "rider_id",
+      "fieldtype": "Link",
+      "label": "Rider",
+      "options": "Rider",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    
+    {
+      "fieldname": "toggle_date",
+      "fieldtype": "Date",
+      "label": "Toggle Date",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "toggle_state",
+      "fieldtype": "Select",
+      "label": "Toggle State",
+      "options": "ON\nOFF",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "toggled_at",
+      "fieldtype": "Datetime",
+      "label": "Toggled At",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "is_on",
+      "fieldtype": "Check",
+      "label": "Is ON",
+      "read_only": 1
+    },
+    {
+      "fieldname": "is_off",
+      "fieldtype": "Check",
+      "label": "Is OFF",
+      "read_only": 1
+    }
+  ],
+  "idx": 0,
+  "istable": 0,
+  "max_attachments": 0,
+  "modified": "2026-04-15 17:10:00.000000",
+  "modified_by": "Administrator",
+  "module": "Sindhiapp",
+  "name": "Rider Toggle History",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "read": 1,
+      "report": 1,
+      "role": "All"
+    }
+  ],
+  "quick_entry": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1,
+  "track_seen": 1
+}

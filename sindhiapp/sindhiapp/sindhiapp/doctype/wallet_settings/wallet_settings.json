@@ -1,0 +1,63 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-03-27 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "referral_bonus_amount",
+  "referee_reward_amount",
+  "auto_create_wallet_on_signup"
+ ],
+ "fields": [
+  {
+   "default": "100",
+   "fieldname": "referral_bonus_amount",
+   "fieldtype": "Currency",
+   "label": "Referrer Reward Amount",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "referee_reward_amount",
+   "fieldtype": "Currency",
+   "label": "Referee Reward Amount",
+   "precision": "2",
+   "reqd": 1,
+   "description": "Reward amount to credit referee (new customer) when they place first delivered order"
+  },
+  {
+   "default": "1",
+   "description": "Automatically create a wallet when a new customer signs up",
+   "fieldname": "auto_create_wallet_on_signup",
+   "fieldtype": "Check",
+   "label": "Auto Create Wallet on Signup"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-03-27 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Wallet Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

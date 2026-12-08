@@ -1,0 +1,131 @@
+<!-- <script>
+    
+      location.replace("https://play.google.com/store/apps/details?id=com.maasindhiapp.com")
+  
+</script> -->
+
+<!-- <script>
+      if(navigator.userAgent.match(/Android/i))
+      {
+         window.location.href = "https://play.google.com/store/apps/details?id=com.maasindhiapp.com";
+      }
+      else if(!!navigator.platform &&/iPad|iPhone|iPod/.test(navigator.platform)){
+         window.location.href = "https://apps.apple.com/us/app/maa-health-and-care/id6446773121";
+      }
+   </script> -->
+
+   <!DOCTYPE html>
+   <html lang="en">
+   <head>
+     <meta charset="UTF-8">
+     <title>Enter Mobile Number and Verify OTP</title>
+     <style>
+       body {
+         font-family: Arial, sans-serif;
+         margin: 50px;
+       }
+       .container {
+         max-width: 400px;
+         margin: 0 auto;
+       }
+       input[type="text"], input[type="number"] {
+         width: 100%;
+         padding: 10px;
+         margin-bottom: 10px;
+         box-sizing: border-box;
+       }
+       input[type="submit"], input[type="button"] {
+         padding: 10px 20px;
+         background-color: #3498db;
+         color: white;
+         border: none;
+         cursor: pointer;
+       }
+       input[type="submit"]:hover, input[type="button"]:hover {
+         background-color: #2980b9;
+       }
+     </style>
+     <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+
+     <script>
+      setTimeout(() => {
+        $(".verifyOTP").css("display","none");
+        $(".Verified").css("display","none");
+      }, 1);
+       function requestOTP() {
+        var settings = {
+        "url": "https://demo10.vcto.in/api/method/sindhiapp.api.send_otp",
+        "method": "POST",
+        "timeout": 0,
+        "headers": {
+          "Authorization": "token b0dd2831e113694:51bc8cd141391e1",
+          "Accept": "application/json",
+          "Content-Type": "application/json",
+          "Cookie": "full_name=Guest; sid=Guest; system_user=no; user_id=Guest; user_image="
+        },
+        "data": JSON.stringify({
+          "mobile": "91"+document.getElementById("mobileNumber").value,
+        }),
+      };
+
+      $.ajax(settings).done(function (response) {
+        console.log(response);
+        $(".verifyOTP").css("display","block");
+        $(".requestFrom").css("display","none");
+      });
+         // Here you can add code to request OTP via API or perform validation before sending OTP
+        //  alert('OTP requested!'); // For demonstration purposes
+       }
+   
+       function verifyOTP() {
+          otp = document.getElementById("otp").value
+          checkvalue = document.getElementById("confirmation").value
+
+          console.log(otp,checkvalue)
+          $(".Verified").css("display","block");
+          $(".verifyOTP").css("display","none");
+
+
+         // Here you can add code to verify OTP via API or perform validation of entered OTP
+          // alert('OTP verified!'); // For demonstration purposes
+       }
+     </script>
+   </head>
+   <body>
+     <div class="container">
+       <div class="requestFrom">
+        <h2>Enter Mobile Number</h2>
+       <form id="mobileForm" onsubmit="event.preventDefault(); requestOTP();">
+         <label for="mobileNumber">Mobile Number:</label>
+         <input type="number" id="mobileNumber" name="mobileNumber" placeholder="Enter your mobile number" required>
+         <input type="submit" value="Request OTP">
+       </form>
+       </div>
+   
+       <hr>
+       <br>
+       <br>
+       <div class="verifyOTP">
+        <h2>Enter OTP recevied On Mobile Number</h2>
+        <form id="otpForm" onsubmit="event.preventDefault(); verifyOTP();">
+          <label for="otp">Enter OTP:</label>
+          <input type="number" id="otp" name="otp" placeholder="Enter OTP" required>
+    
+          <input type="checkbox" id="confirmation" name="confirmation" required>
+        
+
+          <label for="confirmation">I confirm that I want to permanently delete my account data.</label>
+          <br>
+          <br>
+
+          <input type="submit" value="Delete Data">
+        </form>
+       </div>
+
+       <div class="Verified">
+          <h3>Your Data will be deleted soon.</h3>
+       </div>
+     </div>
+   </body>
+   </html>
+   

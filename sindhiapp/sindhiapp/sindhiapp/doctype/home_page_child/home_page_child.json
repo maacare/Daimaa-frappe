@@ -1,0 +1,97 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-11-10 15:54:34.558223",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "type",
+  "section_name",
+  "child_category_name",
+  "parent_category_name",
+  "search_term",
+  "action",
+  "image_1",
+  "image_2",
+  "image_3",
+  "image_4",
+  "image_5",
+  "image_6"
+ ],
+ "fields": [
+  {
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Parent Featured Category (6 Blocks)\nPreviously Ordered Item\nBanner\nFeatured Brand\nRecently Viewed\nFeatured Search Term (6 Blocks)\nTop Deals\nChild Featured Category (4 Blocks)\nChild Featured Category (6 Blocks)\nShop By Category\nHot Selling\nTop Deals2"
+  },
+  {
+   "fieldname": "section_name",
+   "fieldtype": "Data",
+   "label": "Section Name"
+  },
+  {
+   "fieldname": "child_category_name",
+   "fieldtype": "Small Text",
+   "label": "Child Category Name"
+  },
+  {
+   "fieldname": "parent_category_name",
+   "fieldtype": "Small Text",
+   "label": "Parent Category Name"
+  },
+  {
+   "fieldname": "search_term",
+   "fieldtype": "Small Text",
+   "label": "search_term"
+  },
+  {
+   "fieldname": "action",
+   "fieldtype": "Select",
+   "label": "Action",
+   "options": "ProductDetails\nProductList\nSearch Screen"
+  },
+  {
+   "fieldname": "image_1",
+   "fieldtype": "Attach Image",
+   "label": "Image 1"
+  },
+  {
+   "fieldname": "image_2",
+   "fieldtype": "Attach Image",
+   "label": "Image 2"
+  },
+  {
+   "fieldname": "image_3",
+   "fieldtype": "Attach Image",
+   "label": "Image 3"
+  },
+  {
+   "fieldname": "image_4",
+   "fieldtype": "Attach Image",
+   "label": "Image 4"
+  },
+  {
+   "fieldname": "image_5",
+   "fieldtype": "Attach Image",
+   "label": "Image 5"
+  },
+  {
+   "fieldname": "image_6",
+   "fieldtype": "Attach Image",
+   "label": "Image 6"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2023-12-21 11:54:20.720582",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Home Page Child",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

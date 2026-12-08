@@ -1,0 +1,83 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"rider_header\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Rider Management</b></span>\",\"col\":12}},{\"id\":\"shortcuts_section\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Incentive & Variable Management\",\"col\":3}},{\"id\":\"all_riders_shortcut\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"All Riders\",\"col\":3}},{\"id\":\"rider_onboarding_shortcut\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Rider Onboarding\",\"col\":3}},{\"id\":\"rider_performance_shortcut\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Rider Performance\",\"col\":3}},{\"id\":\"rider_earnings_shortcut\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Rider Earnings\",\"col\":3}},{\"id\":\"cash_wallet_shortcut\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Cash Wallet\",\"col\":3}},{\"id\":\"payout_management_shortcut\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Payout Management\",\"col\":3}},{\"id\":\"delivery_history_shortcut\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Delivery History\",\"col\":3}}]",
+ "creation": "2026-04-14 00:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "users",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Rider Management",
+ "links": [],
+ "modified": "2026-04-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Rider Management",
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 30,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Incentive & Variable Management",
+   "link_to": "incentive-management",
+   "type": "Page"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "All Riders",
+   "link_to": "Rider",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Rider Onboarding",
+   "link_to": "Rider",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Rider Performance",
+   "link_to": "Rider",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Rider Earnings",
+   "link_to": "rider-earnings",
+   "type": "Page"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Cash Wallet",
+   "link_to": "cash-wallet",
+   "type": "Page"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Payout Management",
+   "link_to": "payout-management",
+   "type": "Page"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Delivery History",
+   "link_to": "Rider",
+   "type": "DocType"
+  }
+ ],
+ "title": "Rider Management"
+}

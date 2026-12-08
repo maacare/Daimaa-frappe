@@ -1,0 +1,62 @@
+.navbar-home img {
+    max-height: 60px !important;
+    width: 147px !important;
+}
+
+/* Make comments read-only: hide Edit and Delete buttons on all comment sections */
+.comment-edit-btn,
+[data-action="edit_comment"],
+[data-action="delete_comment"],
+.timeline-content .edit-comment,
+.timeline-item .edit-comment,
+.comment-box .btn-comment-edit,
+.timeline-actions .btn[data-action="edit"],
+.frappe-comment .edit-btn {
+    display: none !important;
+}
+
+
+nav{
+	display: none !important;
+}
+footer{
+	display: none !important;
+}
+.control-label{
+    font-size: 15px !important;
+}
+.form-control.bold {
+    border-style: ridge !important;
+    border-width: 2.5px !important;
+}
+.frappe-control .control-value {
+    border-style: ridge !important;
+    border-width: 2.5px !important;
+}
+.ellipsis{
+    font-size: 14px !important;
+}
+.form-control {
+    font-weight: bold !important;
+    border-style: ridge !important;
+    border-width: 2.5px !important;
+    /* background-color: hsla(333, 27%, 92%, 0) !important; */
+    font-size: 13px !important;
+    height: 32px;
+}
+.input{
+    border-style: ridge !important;
+    border-width: 2.5px !important;
+}
+.frappe-control .control-value {
+    border-style: ridge !important;
+    border-width: 2.5px !important;
+    font-weight: bold !important;
+}
+/* .form-control {
+    height: 32px;
+} */
+
+/* .row{
+font-weight: bold!important;
+} */

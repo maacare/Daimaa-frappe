@@ -1,0 +1,243 @@
+{
+ "actions": [],
+ "creation": "2026-04-21 00:00:00.000000",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "delivery_code",
+  "section_identifiers",
+  "order_id",
+  "rider_id",
+  "customer_id",
+  "section_locations",
+  "pickup_location",
+  "delivery_location",
+  "section_route",
+  "distance_km",
+  "estimated_delivery_time_minutes",
+  "date_time_delivery",
+  "section_amounts",
+  "order_value",
+  "payment_status",
+  "section_details",
+  "address_line1",
+  "flat_number",
+  "lane_number",
+  "area",
+  "city",
+  "state",
+  "pincode",
+  "section_tracking",
+  "status",
+  "created_at",
+  "completed_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "delivery_code",
+   "fieldtype": "Data",
+   "label": "Delivery Code",
+   "reqd": 1,
+   "unique": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "description": "Auto-generated unique delivery identifier (e.g., DEL000001)"
+  },
+  {
+   "fieldname": "section_identifiers",
+   "fieldtype": "Section Break",
+   "label": "Identifiers"
+  },
+  {
+   "fieldname": "order_id",
+   "fieldtype": "Link",
+   "label": "Order ID",
+   "options": "Order",
+   "reqd": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "rider_id",
+   "fieldtype": "Link",
+   "label": "Rider ID",
+   "options": "Rider",
+   "reqd": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "customer_id",
+   "fieldtype": "Link",
+   "label": "Customer ID",
+   "options": "Customer",
+   "reqd": 0,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "section_locations",
+   "fieldtype": "Section Break",
+   "label": "Locations"
+  },
+  {
+   "fieldname": "pickup_location",
+   "fieldtype": "Data",
+   "label": "Pickup Location",
+   "read_only": 1
+  },
+  {
+   "fieldname": "delivery_location",
+   "fieldtype": "Data",
+   "label": "Delivery Location",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_route",
+   "fieldtype": "Section Break",
+   "label": "Route Details"
+  },
+  {
+   "fieldname": "distance_km",
+   "fieldtype": "Float",
+   "label": "Distance (km)",
+   "precision": "2",
+   "read_only": 1,
+   "description": "Distance calculated from Google Maps API"
+  },
+  {
+   "fieldname": "estimated_delivery_time_minutes",
+   "fieldtype": "Int",
+   "label": "Estimated Delivery Time (minutes)",
+   "read_only": 1,
+   "description": "Estimated time from Google Maps API"
+  },
+  {
+   "fieldname": "date_time_delivery",
+   "fieldtype": "Datetime",
+   "label": "Pickup Date & Time",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_amounts",
+   "fieldtype": "Section Break",
+   "label": "Financial Details"
+  },
+  {
+   "fieldname": "order_value",
+   "fieldtype": "Currency",
+   "label": "Order Value",
+   "read_only": 1,
+   "description": "Total amount from order"
+  },
+  {
+   "fieldname": "payment_status",
+   "fieldtype": "Data",
+   "label": "Payment Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_details",
+   "fieldtype": "Section Break",
+   "label": "Address Details"
+  },
+  {
+   "fieldname": "address_line1",
+   "fieldtype": "Data",
+   "label": "Address Line 1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "flat_number",
+   "fieldtype": "Data",
+   "label": "Flat/House Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lane_number",
+   "fieldtype": "Data",
+   "label": "Lane/Block Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "area",
+   "fieldtype": "Data",
+   "label": "Area",
+   "read_only": 1
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City",
+   "read_only": 1
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pincode",
+   "fieldtype": "Data",
+   "label": "Pincode",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_tracking",
+   "fieldtype": "Section Break",
+   "label": "Tracking"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Delivery Status",
+   "options": "Pickup\nIn Transit\nDelivered",
+   "default": "Pickup",
+   "search_index": 1,
+   "description": "Current delivery status"
+  },
+  {
+   "fieldname": "created_at",
+   "fieldtype": "Datetime",
+   "label": "Created At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "completed_at",
+   "fieldtype": "Datetime",
+   "label": "Completed At",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-04-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Delivery_History",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 0,
+   "submit": 0,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "All"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

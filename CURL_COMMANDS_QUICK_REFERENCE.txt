@@ -1,0 +1,211 @@
+========================================
+RIDER APP EARNING APIs - CURL COMMANDS
+========================================
+
+Replace:
+- localhost:8000 → your production domain
+- RIDER-001 → actual rider ID
+
+========================================
+API 1: WEEK-WISE EARNINGS
+========================================
+
+📍 Endpoint:
+GET /api/method/sindhiapp.rider.rider_earnings_api.get_rider_week_wise_earnings
+
+🔧 Local Development:
+curl -X GET "http://localhost:8000/api/method/sindhiapp.rider.rider_earnings_api.get_rider_week_wise_earnings?rider_id=RIDER-001&num_weeks=4" \
+  -H "Content-Type: application/json"
+
+🚀 Production:
+curl -X GET "https://your-domain.com/api/method/sindhiapp.rider.rider_earnings_api.get_rider_week_wise_earnings?rider_id=RIDER-001&num_weeks=4" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: token YOUR_API_TOKEN"
+
+📊 Get Last 10 Weeks:
+curl -X GET "http://localhost:8000/api/method/sindhiapp.rider.rider_earnings_api.get_rider_week_wise_earnings?rider_id=RIDER-001&num_weeks=10" \
+  -H "Content-Type: application/json"
+
+✅ Expected Response:
+{
+  "type": "success",
+  "data": {
+    "payout_schedule": {
+      "week_start_day": "Monday",
+      "week_end_day": "Sunday"
+    },
+    "current_week": {
+      "week_number": 17,
+      "week_label": "Week 17 (20 - 26 Apr)",
+      "total_earned": 3450,
+      "fixed_amount": 100,
+      "incentives": 442,
+      "per_km_earning": 1000,
+      "spr_bonus": 100,
+      "rating_bonus": 100,
+      "refer_earn": 1000,
+      "total_deliveries": 72,
+      "total_distance_km": 127.5
+    },
+    "weeks": [...]
+  }
+}
+
+========================================
+API 2: DAY-WISE EARNINGS
+========================================
+
+📍 Endpoint:
+GET /api/method/sindhiapp.rider.rider_earnings_api.get_rider_day_wise_earnings
+
+🔧 Current Week (Local):
+curl -X GET "http://localhost:8000/api/method/sindhiapp.rider.rider_earnings_api.get_rider_day_wise_earnings?rider_id=RIDER-001" \
+  -H "Content-Type: application/json"
+
+🔧 Specific Week (Local):
+curl -X GET "http://localhost:8000/api/method/sindhiapp.rider.rider_earnings_api.get_rider_day_wise_earnings?rider_id=RIDER-001&week_number=16&year=2026" \
+  -H "Content-Type: application/json"
+
+🚀 Production:
+curl -X GET "https://your-domain.com/api/method/sindhiapp.rider.rider_earnings_api.get_rider_day_wise_earnings?rider_id=RIDER-001&week_number=17&year=2026" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: token YOUR_API_TOKEN"
+
+✅ Expected Response:
+{
+  "type": "success",
+  "data": {
+    "payout_schedule": {
+      "week_start_day": "Monday",
+      "week_end_day": "Sunday"
+    },
+    "week_info": {
+      "week_number": 17,
+      "total_deliveries": 72,
+      "total_km": "127.5 KM"
+    },
+    "daily_earnings": [
+      {
+        "date": "23 Apr 2026",
+        "day": "Thursday",
+        "deliveries": 12,
+        "distance_km": "38.5 KM",
+        "ontime_deliveries": 11,
+        "amount": 720
+      },
+      {
+        "date": "22 Apr 2026",
+        "day": "Wednesday",
+        "deliveries": 14,
+        "distance_km": "42 KM",
+        "ontime_deliveries": 13,
+        "amount": 720
+      }
+    ]
+  }
+}
+
+========================================
+QUICK TEST IN BROWSER
+========================================
+
+📌 Week-wise (paste in browser):
+http://localhost:8000/api/method/sindhiapp.rider.rider_earnings_api.get_rider_week_wise_earnings?rider_id=RIDER-001&num_weeks=4
+
+📌 Day-wise (paste in browser):
+http://localhost:8000/api/method/sindhiapp.rider.rider_earnings_api.get_rider_day_wise_earnings?rider_id=RIDER-001
+
+========================================
+POSTMAN IMPORT
+========================================
+
+Import the file: Rider_Earning_APIs.postman_collection.json
+
+Or manually create collection with:
+1. Collection Variables:
+   - base_url = http://localhost:8000
+   - api_token = your_token
+
+2. Add 3 requests as shown above
+
+========================================
+MOBILE APP INTEGRATION
+========================================
+
+JavaScript/React Native:
+const response = await fetch(
+  `${BASE_URL}/api/method/sindhiapp.rider.rider_earnings_api.get_rider_week_wise_earnings?rider_id=${riderId}&num_weeks=4`,
+  {
+    method: 'GET',
+    headers: {'Content-Type': 'application/json'}
+  }
+);
+const result = await response.json();
+if (result.type === 'success') {
+  const { current_week, weeks } = result.data;
+  // Display in UI
+}
+
+Flutter/Dart:
+final url = Uri.parse('$baseUrl/api/method/sindhiapp.rider.rider_earnings_api.get_rider_week_wise_earnings')
+  .replace(queryParameters: {'rider_id': riderId, 'num_weeks': '4'});
+final response = await http.get(url, headers: {'Content-Type': 'application/json'});
+final result = json.decode(response.body);
+if (result['type'] == 'success') {
+  final currentWeek = result['data']['current_week'];
+  // Display in UI
+}
+
+========================================
+PARAMETERS
+========================================
+
+Week-Wise API:
+  ✓ rider_id (required) - Rider ID
+  ✓ num_weeks (optional) - Number of weeks (default: 4)
+
+Day-Wise API:
+  ✓ rider_id (required) - Rider ID
+  ✓ week_number (optional) - Week number 1-52
+  ✓ year (optional) - Year (e.g., 2026)
+
+========================================
+NOTES
+========================================
+
+✅ Both APIs use Payout Schedule Settings from Payout Management
+✅ Week start/end days are configurable (Monday-Sunday, etc.)
+✅ APIs are whitelisted (allow_guest=True) - no auth required for testing
+✅ For production, add Authorization header with API token
+✅ Week calculations respect your configured week schedule
+✅ Data pulled from: tabDelivery_History, tabRider Pay Settings, tabRider Earnings
+
+========================================
+TROUBLESHOOTING
+========================================
+
+❌ "Rider not found":
+   → Check rider_id is correct
+   → Ensure rider exists in tabRider table
+
+❌ "No data returned":
+   → Check if rider has deliveries in tabDelivery_History
+   → Verify date range (week_start_date to week_end_date)
+
+❌ Connection refused:
+   → Ensure Frappe server is running (bench start)
+   → Check base_url is correct
+
+❌ Week calculations wrong:
+   → Check Payout Schedule Settings in Payout Management
+   → Verify week_start_day and week_end_day are saved
+
+========================================
+SUPPORT FILES
+========================================
+
+📄 Full Documentation: RIDER_APP_EARNING_APIs.md
+📦 Postman Collection: Rider_Earning_APIs.postman_collection.json
+🔧 API Implementation: sindhiapp/sindhiapp/rider/rider_earnings_api.py
+
+========================================

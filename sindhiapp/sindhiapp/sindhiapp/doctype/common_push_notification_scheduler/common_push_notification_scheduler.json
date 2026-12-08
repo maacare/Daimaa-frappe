@@ -1,0 +1,101 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-04-22 08:37:12.364606",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "message",
+  "notification_preview",
+  "time_to_send",
+  "days",
+  "expiry_date",
+  "is_active",
+  "last_sent",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Small Text",
+   "hidden": 1,
+   "label": "Title"
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Data",
+   "label": "Message"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "time_to_send",
+   "fieldtype": "Time",
+   "label": "Time to Send"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "days",
+   "fieldtype": "Select",
+   "label": "Days",
+   "options": "Monday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "last_sent",
+   "fieldtype": "Datetime",
+   "label": "Last Sent"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Common Push Notification Scheduler",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "notification_preview",
+   "fieldtype": "Read Only",
+   "label": "Notification Preview"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-04-30 01:24:59.268710",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Common Push Notification Scheduler",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

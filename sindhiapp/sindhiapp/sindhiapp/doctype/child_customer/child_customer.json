@@ -1,0 +1,184 @@
+{
+ "actions": [],
+ "autoname": "CHILD-.YYYY.-.MM.-.DD.-.###",
+ "creation": "2026-05-04T00:00:00.000000",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "parent_customer_id",
+  "first_name",
+  "last_name",
+  "phone_number",
+  "relation",
+  "date_of_birth",
+  "gender",
+  "default_address",
+  "formatted_address",
+  "house_building_flat_no",
+  "block_gali_tower",
+  "landmark",
+  "city",
+  "state",
+  "locality",
+  "postal_code",
+  "lat",
+  "lng",
+  "mobile_no",
+  "address_type",
+  "is_default"
+ ],
+ "fields": [
+  {
+   "fieldname": "parent_customer_id",
+   "fieldtype": "Link",
+   "label": "Parent Customer ID",
+   "options": "Customer",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "first_name",
+   "fieldtype": "Data",
+   "label": "First Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "last_name",
+   "fieldtype": "Data",
+   "label": "Last Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "phone_number",
+   "fieldtype": "Data",
+   "label": "Phone Number"
+  },
+  {
+   "fieldname": "relation",
+   "fieldtype": "Data",
+   "label": "Relation",
+   "reqd": 1
+  },
+  {
+   "fieldname": "date_of_birth",
+   "fieldtype": "Date",
+   "label": "Date of Birth",
+   "reqd": 1
+  },
+  {
+   "fieldname": "gender",
+   "fieldtype": "Select",
+   "label": "Gender",
+   "options": "\nMale\nFemale\nOther"
+  },
+  {
+   "fieldname": "default_address",
+   "fieldtype": "Data",
+   "label": "Default Address ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "formatted_address",
+   "fieldtype": "Text",
+   "label": "Formatted Address"
+  },
+  {
+   "fieldname": "house_building_flat_no",
+   "fieldtype": "Data",
+   "label": "House / Building / Flat No"
+  },
+  {
+   "fieldname": "block_gali_tower",
+   "fieldtype": "Data",
+   "label": "Block / Gali / Tower"
+  },
+  {
+   "fieldname": "landmark",
+   "fieldtype": "Data",
+   "label": "Landmark"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State"
+  },
+  {
+   "fieldname": "locality",
+   "fieldtype": "Data",
+   "label": "Locality"
+  },
+  {
+   "fieldname": "postal_code",
+   "fieldtype": "Data",
+   "label": "Postal Code"
+  },
+  {
+   "fieldname": "lat",
+   "fieldtype": "Float",
+   "label": "Latitude"
+  },
+  {
+   "fieldname": "lng",
+   "fieldtype": "Float",
+   "label": "Longitude"
+  },
+  {
+   "fieldname": "mobile_no",
+   "fieldtype": "Data",
+   "label": "Mobile No"
+  },
+  {
+   "fieldname": "address_type",
+   "fieldtype": "Data",
+   "label": "Address Type"
+  },
+  {
+   "fieldname": "is_default",
+   "fieldtype": "Check",
+   "label": "Is Default",
+   "default": "0"
+  }
+ ],
+ "links": [],
+ "modified": "2026-05-04T00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Child Customer",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "read": 1,
+   "role": "System Manager",
+   "share": 0,
+   "submit": 0,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "read": 1,
+   "role": "All",
+   "share": 0,
+   "submit": 0,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 0
+}

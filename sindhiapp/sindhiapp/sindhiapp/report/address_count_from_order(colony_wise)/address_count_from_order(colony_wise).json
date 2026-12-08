@@ -1,0 +1,57 @@
+{
+ "add_total_row": 0,
+ "columns": [],
+ "creation": "2025-09-02 00:30:06.348977",
+ "disable_prepared_report": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "modified": "2025-09-02 01:50:03.705539",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Address count from order(colony wise)",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "query": "SELECT\n    cust_data.colony,\n    cust_data.total_customers,\n    IFNULL(order_data.total_orders, 0) AS total_orders\nFROM (\n    SELECT\n        UPPER(TRIM(a.address_line2)) AS colony,\n        COUNT(DISTINCT c.name) AS total_customers\n    FROM `tabAddress` a\n    JOIN `tabDynamic Link` dl\n        ON dl.parent = a.name AND dl.link_doctype = 'Customer'\n    JOIN `tabCustomer` c\n        ON c.name = dl.link_name\n    GROUP BY UPPER(TRIM(a.address_line2))\n) cust_data\nLEFT JOIN (\n    SELECT\n        UPPER(TRIM(address_line2)) AS colony,\n        COUNT(*) AS total_orders\n    FROM `tabOrder`\n\n    GROUP BY UPPER(TRIM(address_line2))\n) order_data\nON cust_data.colony = order_data.colony\nORDER BY total_orders DESC;",
+ "ref_doctype": "Order",
+ "report_name": "Address count from order(colony wise)",
+ "report_type": "Query Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "ApiConnector"
+  },
+  {
+   "role": "Delivery Boy"
+  },
+  {
+   "role": "System Manager Role"
+  },
+  {
+   "role": "Doctor"
+  },
+  {
+   "role": "Katsam User"
+  },
+  {
+   "role": "test"
+  },
+  {
+   "role": "Order Manage"
+  },
+  {
+   "role": "Order Manager WCD"
+  },
+  {
+   "role": "Order Manage WOD"
+  },
+  {
+   "role": "All"
+  }
+ ]
+}

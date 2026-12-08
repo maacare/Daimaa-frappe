@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rider Account Deletion – Daimaa Health Solutions</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #f7f8fa;
+      color: #1a1a2e;
+      min-height: 100vh;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      background: #b71c1c;
+      color: #fff;
+      text-align: center;
+      padding: 22px 16px;
+    }
+    .topbar h1 { font-size: 1.5rem; font-weight: 700; }
+    .topbar p  { margin-top: 6px; font-size: 0.85rem; opacity: 0.85; }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 480px;
+      margin: 40px auto 60px;
+      padding: 0 16px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.09);
+      padding: 36px 36px;
+    }
+    @media (max-width: 520px) {
+      .card { padding: 24px 20px; }
+    }
+
+    /* ── Step heading ── */
+    .step-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #1a1a2e;
+    }
+    .step-sub {
+      font-size: 0.88rem;
+      color: #666;
+      margin-bottom: 22px;
+    }
+
+    /* ── Form elements ── */
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 6px;
+    }
+    input[type="tel"], input[type="number"], input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #d0d5dd;
+      border-radius: 7px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="tel"]:focus, input[type="number"]:focus, input[type="text"]:focus {
+      border-color: #b71c1c;
+    }
+    /* hide number spinners */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      display: block;
+      width: 100%;
+      margin-top: 18px;
+      padding: 12px;
+      background: #b71c1c;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover  { background: #9b1818; }
+    .btn-primary:disabled { background: #ccc; cursor: not-allowed; }
+
+    .btn-ghost {
+      background: none;
+      border: none;
+      color: #b71c1c;
+      font-size: 0.88rem;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
+      margin-top: 12px;
+      display: inline-block;
+    }
+
+    /* ── Inline error / info ── */
+    .msg-error {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #fde8e8;
+      border: 1px solid #f5c6c6;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #c0392b;
+      display: none;
+    }
+    .msg-error.show { display: block; }
+
+    .msg-success {
+      text-align: center;
+      padding: 30px 10px;
+    }
+    .msg-success .icon {
+      font-size: 3rem;
+      color: #2e7d32;
+    }
+    .msg-success h2 {
+      margin-top: 16px;
+      font-size: 1.2rem;
+      color: #2e7d32;
+    }
+    .msg-success p {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      border: none;
+      border-top: 1px solid #eee;
+      margin: 24px 0;
+    }
+
+    /* ── Stepper dots ── */
+    .stepper {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #ddd;
+      transition: background 0.3s;
+    }
+    .dot.active { background: #b71c1c; }
+
+    /* ── Modal overlay ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.show { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 32px 28px;
+      max-width: 380px;
+      width: calc(100% - 32px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+      text-align: center;
+    }
+    .modal-box .warn-icon {
+      font-size: 2.8rem;
+    }
+    .modal-box h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 14px 0 8px;
+      color: #1a1a2e;
+    }
+    .modal-box p {
+      font-size: 0.88rem;
+      color: #666;
+      line-height: 1.5;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .btn-cancel {
+      flex: 1;
+      padding: 11px;
+      border: 1px solid #d0d5dd;
+      border-radius: 7px;
+      background: #fff;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-weight: 600;
+      color: #444;
+    }
+    .btn-cancel:hover { background: #f5f5f5; }
+    .btn-delete-confirm {
+      flex: 1;
+      padding: 11px;
+      background: #b71c1c;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-delete-confirm:hover { background: #9b1818; }
+    .btn-delete-confirm:disabled { background: #ccc; cursor: not-allowed; }
+
+    /* ── Loading spinner ── */
+    .spinner {
+      display: inline-block;
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <h1>Rider Account Deletion</h1>
+    <p>Daimaa Health Solutions – Maa Health &amp; Care</p>
+  </div>
+
+  <div class="container">
+    <div class="card" id="mainCard">
+
+      <!-- Stepper dots -->
+      <div class="stepper">
+        <div class="dot active" id="dot1"></div>
+        <div class="dot"        id="dot2"></div>
+        <div class="dot"        id="dot3"></div>
+      </div>
+
+      <!-- ───── STEP 1 : Mobile Number ───── -->
+      <div id="step1">
+        <div class="step-title">Enter Mobile Number</div>
+        <div class="step-sub">We'll send a one-time OTP to verify your identity.</div>
+
+        <label for="mobileInput">Mobile Number</label>
+        <input type="tel" id="mobileInput" maxlength="10" placeholder="Enter 10-digit mobile number">
+
+        <div class="msg-error" id="err1"></div>
+
+        <button class="btn-primary" id="btnSendOtp" onclick="requestOTP()">Send OTP</button>
+      </div>
+
+      <!-- ───── STEP 2 : OTP Verification ───── -->
+      <div id="step2" style="display:none;">
+        <div class="step-title">Verify OTP</div>
+        <div class="step-sub" id="step2Sub">OTP sent to your registered mobile number.</div>
+
+        <label for="otpInput">Enter OTP</label>
+        <input type="number" id="otpInput" maxlength="4" placeholder="Enter 4-digit OTP">
+
+        <div class="msg-error" id="err2"></div>
+
+        <button class="btn-primary" id="btnVerifyOtp" onclick="verifyOTP()">Verify OTP</button>
+        <button class="btn-ghost" id="btnResendOtp" onclick="resendOTP()">Resend OTP</button>
+        <button class="btn-ghost" onclick="goBack()">← Change mobile number</button>
+      </div>
+
+      <!-- ───── STEP 3 : Success ───── -->
+      <div id="step3" style="display:none;">
+        <div class="msg-success">
+          <div class="icon">✅</div>
+          <h2>Account Deleted Successfully</h2>
+          <p>Your rider account has been deactivated. If you wish to reactivate, please contact our support team.</p>
+        </div>
+      </div>
+
+    </div><!-- /card -->
+  </div><!-- /container -->
+
+  <!-- ───── Confirmation Modal ───── -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal-box">
+      <div class="warn-icon">⚠️</div>
+      <h3>Delete Your Account?</h3>
+      <p>This will permanently deactivate your rider account. You will no longer be able to log in or receive orders. This action <strong>cannot be undone</strong> without contacting admin.</p>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-delete-confirm" id="btnConfirmDelete" onclick="confirmDelete()">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BASE     = window.location.origin;
+
+    let _mobile = null;
+    let _otp    = null;
+    let _cooldownTimer = null;   // active countdown interval
+
+    // ─────────────────────────────────────────────
+    // STEP 1 — Request OTP
+    // ─────────────────────────────────────────────
+    async function requestOTP() {
+      const mobile = document.getElementById("mobileInput").value.trim();
+
+      hideError("err1");
+
+      if (!/^\d{10}$/.test(mobile)) {
+        showError("err1", "Please enter a valid 10-digit mobile number.");
+        return;
+      }
+
+      setLoading("btnSendOtp", true, "Checking...");
+
+      try {
+        // 1. Check rider exists (GET — allow_guest, no CSRF)
+        const checkRes = await fetch(
+          `${BASE}/api/method/sindhiapp.rider.rider_api.check_rider_by_mobile?mobile=${encodeURIComponent(mobile)}`,
+          { method: "GET", headers: { "Accept": "application/json" } }
+        );
+        const checkData = await checkRes.json();
+        const check = checkData.message || checkData;
+
+        if (!check.exists) {
+          showError("err1", check.message || "No rider account found with this mobile number.");
+          setLoading("btnSendOtp", false, "Send OTP");
+          return;
+        }
+
+        _mobile = mobile;
+
+        // 2. Send OTP — GET to skip CSRF entirely (allow_guest=True)
+        setLoading("btnSendOtp", true, "Sending OTP...");
+        const otpRes  = await fetch(
+          `${BASE}/api/method/sindhiapp.rider.rider_api.send_deletion_otp?mobile=${encodeURIComponent(mobile)}`,
+          { method: "GET", headers: { "Accept": "application/json" } }
+        );
+        const otpData = await otpRes.json();
+        const otpMsg  = otpData.message || {};
+
+        if (otpMsg.status === false) {
+          showError("err1", otpMsg.message || "Failed to send OTP. Please try again.");
+          if (otpMsg.cooldown_seconds) {
+            startCooldown("btnSendOtp", otpMsg.cooldown_seconds, "Send OTP");
+          } else {
+            setLoading("btnSendOtp", false, "Send OTP");
+          }
+          return;
+        }
+
+        document.getElementById("step2Sub").textContent = `OTP sent to +91 ${mobile}`;
+        startCooldown("btnResendOtp", 60, "Resend OTP");  // first OTP just sent — 60s before resend
+        showStep(2);
+
+      } catch (e) {
+        showError("err1", "Network error. Please check your connection and try again.");
+        setLoading("btnSendOtp", false, "Send OTP");
+      }
+    }
+
+    // ─────────────────────────────────────────────
+    // RESEND OTP (step 2 button)
+    // ─────────────────────────────────────────────
+    async function resendOTP() {
+      if (!_mobile) return;
+      hideError("err2");
+
+      const resBtn = document.getElementById("btnResendOtp");
+      resBtn.disabled = true;
+      resBtn.textContent = "Sending...";
+
+      try {
+        const res  = await fetch(
+          `${BASE}/api/method/sindhiapp.rider.rider_api.send_deletion_otp?mobile=${encodeURIComponent(_mobile)}`,
+          { method: "GET", headers: { "Accept": "application/json" } }
+        );
+        const data = await res.json();
+        const msg  = data.message || {};
+
+        if (msg.status === false) {
+          startCooldown("btnResendOtp", msg.cooldown_seconds || 30, "Resend OTP");
+          showError("err2", msg.message || "Failed to resend OTP.");
+        } else {
+          document.getElementById("otpInput").value = "";
+          document.getElementById("step2Sub").textContent = `OTP resent to +91 ${_mobile}`;
+          startCooldown("btnResendOtp", 60, "Resend OTP");
+        }
+      } catch(e) {
+        resBtn.disabled = false;
+        resBtn.textContent = "Resend OTP";
+        showError("err2", "Network error. Please try again.");
+      }
+    }
+
+    // ─────────────────────────────────────────────
+    // STEP 2 — Collect OTP, show confirmation modal
+    // ─────────────────────────────────────────────
+    async function verifyOTP() {
+      const otp = document.getElementById("otpInput").value.trim();
+      hideError("err2");
+
+      if (!/^\d{4}$/.test(otp)) {
+        showError("err2", "Please enter the 4-digit OTP.");
+        return;
+      }
+
+      _otp = otp;
+      showModal();
+    }
+
+    // ─────────────────────────────────────────────
+    // STEP 3 — Verify OTP + delete in one server call
+    // ─────────────────────────────────────────────
+    async function confirmDelete() {
+      setLoading("btnConfirmDelete", true, "Deleting...");
+
+      try {
+        // allow_guest=True GET — verifies OTP and soft-deletes atomically, no CSRF
+        const res = await fetch(
+          `${BASE}/api/method/sindhiapp.rider.rider_api.rider_self_delete_with_otp`
+          + `?mobile=${encodeURIComponent(_mobile)}`
+          + `&otp=${encodeURIComponent(_otp)}`
+          + `&reason=${encodeURIComponent("Self-deletion via web page")}`,
+          { method: "GET", headers: { "Accept": "application/json" } }
+        );
+
+        const data   = await res.json();
+        const result = data.message || {};
+
+        if (result.status === true) {
+          closeModal();
+          showStep(3);
+        } else {
+          const errMsg = result.message || "Failed to delete account. Please try again.";
+          setLoading("btnConfirmDelete", false, "Yes, Delete");
+          document.querySelector(".modal-box p").textContent = errMsg;
+          document.querySelector(".modal-box p").style.color = "#c0392b";
+        }
+
+      } catch(e) {
+        showError("err2", "Network error. Please check your connection and try again.");
+        setLoading("btnConfirmDelete", false, "Yes, Delete");
+      }
+    }
+
+    // ─────────────────────────────────────────────
+    // Helpers
+    // ─────────────────────────────────────────────
+    function showStep(n) {
+      ["step1","step2","step3"].forEach((id, i) => {
+        document.getElementById(id).style.display = (i + 1 === n) ? "block" : "none";
+      });
+      ["dot1","dot2","dot3"].forEach((id, i) => {
+        document.getElementById(id).classList.toggle("active", i + 1 === n);
+      });
+    }
+
+    function goBack() {
+      document.getElementById("otpInput").value = "";
+      hideError("err2");
+      showStep(1);
+      clearInterval(_cooldownTimer);
+      const btn = document.getElementById("btnSendOtp");
+      btn.disabled = false;
+      btn.textContent = "Send OTP";
+    }
+
+    function showModal()  { document.getElementById("confirmModal").classList.add("show"); }
+    function closeModal() { document.getElementById("confirmModal").classList.remove("show"); }
+
+    function showError(id, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.classList.add("show");
+    }
+    function hideError(id) {
+      const el = document.getElementById(id);
+      el.textContent = "";
+      el.classList.remove("show");
+    }
+
+    function setLoading(btnId, loading, label) {
+      const btn = document.getElementById(btnId);
+      btn.disabled = loading;
+      btn.innerHTML = loading
+        ? `<span class="spinner"></span>${label}`
+        : label;
+    }
+
+    // Countdown timer — disables button and ticks every second until 0
+    function startCooldown(btnId, seconds, originalLabel) {
+      clearInterval(_cooldownTimer);
+      const btn  = document.getElementById(btnId);
+      let   left = Math.max(parseInt(seconds), 1);
+
+      function tick() {
+        if (left <= 0) {
+          clearInterval(_cooldownTimer);
+          btn.disabled    = false;
+          btn.textContent = originalLabel;
+          return;
+        }
+        const m = Math.floor(left / 60);
+        const s = left % 60;
+        btn.disabled    = true;
+        btn.textContent = m > 0
+          ? `${originalLabel} in ${m}m ${s < 10 ? "0" + s : s}s`
+          : `${originalLabel} in ${s}s`;
+        left--;
+      }
+
+      tick();
+      _cooldownTimer = setInterval(tick, 1000);
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      document.getElementById("mobileInput").addEventListener("keydown", function(e) {
+        if (e.key === "Enter") requestOTP();
+      });
+      document.getElementById("otpInput").addEventListener("keydown", function(e) {
+        if (e.key === "Enter") verifyOTP();
+      });
+    });
+  </script>
+
+</body>
+</html>

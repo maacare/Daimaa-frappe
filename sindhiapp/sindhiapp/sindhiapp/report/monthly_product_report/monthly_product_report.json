@@ -1,0 +1,48 @@
+{
+ "add_total_row": 0,
+ "columns": [],
+ "creation": "2025-09-07 23:22:39.646975",
+ "disable_prepared_report": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From Date",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To Date",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  }
+ ],
+ "idx": 0,
+ "is_standard": "Yes",
+ "modified": "2025-09-29 23:54:07.706125",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Monthly Product Report",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "query": "SELECT \n    mps.order_month,\n    mps.product_id,\n    mps.product_name,\n    mps.total_qty,\n    mps.total_sales\nFROM (\n    -- monthly totals per product\n    SELECT \n        DATE_FORMAT(o.order_date, '%Y-%m') AS order_month,\n        oi.product_id,\n        oi.product_name,\n        SUM(oi.product_quantity) AS total_qty,\n        SUM(oi.product_sale_price * oi.product_quantity) AS total_sales\n    FROM `tabOrder` o\n    JOIN `tabOrder Item` oi ON oi.parent = o.name\n    WHERE o.workflow_state = 'Delivered'\n    GROUP BY order_month, oi.product_id, oi.product_name\n) mps\nJOIN (\n    -- max sales per month\n    SELECT \n        order_month,\n        MAX(total_sales) AS max_sales\n    FROM (\n        SELECT \n            DATE_FORMAT(o.order_date, '%Y-%m') AS order_month,\n            oi.product_id,\n            SUM(oi.product_sale_price * oi.product_quantity) AS total_sales\n        FROM `tabOrder` o\n        JOIN `tabOrder Item` oi ON oi.parent = o.name\n        WHERE o.workflow_state = 'Delivered'\n        GROUP BY order_month, oi.product_id\n    ) tmp\n    GROUP BY order_month\n) mms\nON mps.order_month = mms.order_month AND mps.total_sales = mms.max_sales\nORDER BY mps.order_month DESC, mps.total_sales DESC;\n",
+ "ref_doctype": "Order",
+ "report_name": "Monthly Product Report",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "System Manager Role"
+  },
+  {
+   "role": "Admin Role"
+  }
+ ]
+}

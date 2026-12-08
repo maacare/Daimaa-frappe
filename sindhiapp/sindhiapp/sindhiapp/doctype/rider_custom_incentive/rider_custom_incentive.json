@@ -1,0 +1,96 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "CUSTOM-INCENTIVE-.#####",
+ "creation": "2026-04-14 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "incentive_name",
+  "incentive_type",
+  "amount",
+  "column_break_1",
+  "description",
+  "is_active"
+ ],
+ "fields": [
+  {
+   "fieldname": "incentive_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Incentive Name",
+   "reqd": 1
+  },
+  {
+   "default": "Fixed",
+   "fieldname": "incentive_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Incentive Type",
+   "options": "Fixed\nPercentage\nPer Delivery\nPer Hour",
+   "reqd": 1
+  },
+  {
+   "description": "Amount in rupees or percentage based on type",
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-04-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Rider Custom Incentive",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Administrator",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "incentive_name",
+ "track_changes": 1
+}

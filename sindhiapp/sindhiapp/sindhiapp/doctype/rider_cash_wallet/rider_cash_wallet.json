@@ -1,0 +1,238 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:RCW-{rider_id}-{year}-{period_month}-W{week_no}",
+ "creation": "2026-04-16 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "rider_section",
+  "rider_id",
+  "rider_name",
+  "column_break_1",
+  "city",
+  "status",
+  "cash_details_section",
+  "cod_collected",
+  "submitted",
+  "pending",
+  "column_break_2",
+  "today_collection",
+  "this_week_collection",
+  "last_submission_date",
+  "order_details_section",
+  "total_orders",
+  "cod_orders",
+  "column_break_3",
+  "verified_by",
+  "total_submissions",
+  "week_section",
+  "week_no",
+  "year",
+  "period_month",
+  "column_break_week",
+  "week_start_date",
+  "week_end_date",
+  "period"
+ ],
+ "fields": [
+  {
+   "fieldname": "rider_section",
+   "fieldtype": "Section Break",
+   "label": "Rider Information"
+  },
+  {
+   "fieldname": "rider_id",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Rider ID",
+   "options": "Rider",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "rider_id.full_name",
+   "fieldname": "rider_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "rider_id.city",
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "City",
+   "read_only": 1
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Submitted\nSettled\nVerified\nPending"
+  },
+  {
+   "fieldname": "cash_details_section",
+   "fieldtype": "Section Break",
+   "label": "Cash Details"
+  },
+  {
+   "default": "0",
+   "fieldname": "cod_collected",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "COD Collected",
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "submitted",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Submitted",
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "pending",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Pending",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "today_collection",
+   "fieldtype": "Currency",
+   "label": "Today",
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "this_week_collection",
+   "fieldtype": "Currency",
+   "label": "This Week",
+   "precision": "2"
+  },
+  {
+   "fieldname": "last_submission_date",
+   "fieldtype": "Date",
+   "label": "Last Submission"
+  },
+  {
+   "fieldname": "order_details_section",
+   "fieldtype": "Section Break",
+   "label": "Order Details"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_orders",
+   "fieldtype": "Int",
+   "label": "Total Orders"
+  },
+  {
+   "default": "0",
+   "fieldname": "cod_orders",
+   "fieldtype": "Int",
+   "label": "COD Orders"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "verified_by",
+   "fieldtype": "Data",
+   "label": "Verified By"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_submissions",
+   "fieldtype": "Int",
+   "label": "Submissions"
+  },
+  {
+   "fieldname": "week_section",
+   "fieldtype": "Section Break",
+   "label": "Week Information"
+  },
+  {
+   "default": "0",
+   "fieldname": "week_no",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Week No"
+  },
+  {
+   "default": "0",
+   "fieldname": "year",
+   "fieldtype": "Int",
+   "label": "Year"
+  },
+  {
+   "fieldname": "period_month",
+   "fieldtype": "Data",
+   "label": "Month"
+  },
+  {
+   "fieldname": "column_break_week",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "week_start_date",
+   "fieldtype": "Date",
+   "label": "Week Start"
+  },
+  {
+   "fieldname": "week_end_date",
+   "fieldtype": "Date",
+   "label": "Week End"
+  },
+  {
+   "fieldname": "period",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Period"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-04-16 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Rider Cash Wallet",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

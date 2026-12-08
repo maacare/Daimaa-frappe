@@ -1,0 +1,234 @@
+{
+  "actions": [],
+  "creation": "2026-05-22T00:00:00.000000",
+  "doctype": "DocType",
+  "document_type": "Document",
+  "engine": "InnoDB",
+  "field_order": [
+    "customer_id",
+    "child_customer_id",
+    "product_id",
+    "product_name",
+    "product_image",
+    "product_brand",
+    "product_packing",
+    "product_unit",
+    "product_sale_price",
+    "product_mrp",
+    "quantity",
+    "frequency",
+    "duration_months",
+    "total_deliveries",
+    "start_date",
+    "next_delivery_date",
+    "amount_per_delivery",
+    "total_amount",
+    "address_id",
+    "address_formatted",
+    "status",
+    "cancel_reason",
+    "cancelled_at",
+    "resume_on",
+    "payment_mode",
+    "deliveries"
+  ],
+  "fields": [
+    {
+      "fieldname": "customer_id",
+      "fieldtype": "Data",
+      "label": "Customer ID (Parent)",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "child_customer_id",
+      "fieldtype": "Data",
+      "label": "Child Customer ID",
+      "read_only": 1
+    },
+    {
+      "fieldname": "product_id",
+      "fieldtype": "Link",
+      "label": "Product",
+      "options": "Product Master",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "product_name",
+      "fieldtype": "Data",
+      "label": "Product Name",
+      "read_only": 1
+    },
+    {
+      "fieldname": "product_image",
+      "fieldtype": "Data",
+      "label": "Product Image",
+      "read_only": 1
+    },
+    {
+      "fieldname": "product_brand",
+      "fieldtype": "Data",
+      "label": "Brand",
+      "read_only": 1
+    },
+    {
+      "fieldname": "product_packing",
+      "fieldtype": "Data",
+      "label": "Packing Unit",
+      "read_only": 1
+    },
+    {
+      "fieldname": "product_unit",
+      "fieldtype": "Data",
+      "label": "Unit",
+      "read_only": 1
+    },
+    {
+      "fieldname": "product_sale_price",
+      "fieldtype": "Currency",
+      "label": "Sale Price (at subscription time)",
+      "read_only": 1
+    },
+    {
+      "fieldname": "product_mrp",
+      "fieldtype": "Currency",
+      "label": "MRP (at subscription time)",
+      "read_only": 1
+    },
+    {
+      "fieldname": "quantity",
+      "fieldtype": "Int",
+      "label": "Quantity per Delivery",
+      "reqd": 1,
+      "default": "1",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "frequency",
+      "fieldtype": "Select",
+      "label": "Frequency",
+      "options": "weekly\nbiweekly\nmonthly",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "duration_months",
+      "fieldtype": "Int",
+      "label": "Duration (Months)",
+      "reqd": 1
+    },
+    {
+      "fieldname": "total_deliveries",
+      "fieldtype": "Int",
+      "label": "Total Deliveries",
+      "read_only": 1
+    },
+    {
+      "fieldname": "start_date",
+      "fieldtype": "Date",
+      "label": "Start Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "next_delivery_date",
+      "fieldtype": "Date",
+      "label": "Next Delivery Date",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "amount_per_delivery",
+      "fieldtype": "Currency",
+      "label": "Amount per Delivery",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "total_amount",
+      "fieldtype": "Currency",
+      "label": "Total Amount (Full Duration)",
+      "read_only": 1
+    },
+    {
+      "fieldname": "address_id",
+      "fieldtype": "Data",
+      "label": "Address ID",
+      "reqd": 1
+    },
+    {
+      "fieldname": "address_formatted",
+      "fieldtype": "Small Text",
+      "label": "Formatted Address",
+      "read_only": 1
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "active\npaused\ncancelled",
+      "default": "active",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "cancel_reason",
+      "fieldtype": "Text",
+      "label": "Cancel Reason"
+    },
+    {
+      "fieldname": "cancelled_at",
+      "fieldtype": "Datetime",
+      "label": "Cancelled At",
+      "read_only": 1
+    },
+    {
+      "fieldname": "resume_on",
+      "fieldtype": "Date",
+      "label": "Resume On (Pause Phase 2)"
+    },
+    {
+      "fieldname": "payment_mode",
+      "fieldtype": "Data",
+      "label": "Payment Mode",
+      "default": "Cash on Delivery",
+      "read_only": 1
+    },
+    {
+      "fieldname": "deliveries",
+      "fieldtype": "Table",
+      "label": "Delivery Schedule",
+      "options": "Subscription Delivery"
+    }
+  ],
+  "modified": "2026-05-22T00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Sindhiapp",
+  "name": "Subscription Order",
+  "naming_rule": "Expression (old style)",
+  "autoname": "SUB-.YYYY.-.MM.-.DD.-.####",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "read": 1,
+      "role": "Customer",
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

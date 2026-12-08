@@ -1,0 +1,333 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "Prompt",
+ "beta": 1,
+ "creation": "2025-04-07 00:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "authentication_section",
+  "mobile_number",
+  "fcm_token",
+  "existing",
+  "otp_count",
+  "otp_date",
+  "personal_details_section",
+  "first_name",
+  "last_name",
+  "full_name",
+  "email",
+  "phone",
+  "profile_photo",
+  "address_section",
+  "building_flat_no",
+  "landmark",
+  "address",
+  "col_break_1",
+  "city",
+  "state",
+  "pincode",
+  "location_tracking_section",
+  "last_lat",
+  "last_lng",
+  "last_location_updated_at",
+  "qr_attendance_section",
+  "is_online",
+  "qr_verified_at",
+  "last_online_at",
+  "is_active",
+  "toggle_on_off_count",
+  "last_toggle_at",
+  "onboarding_status_section",
+  "is_personal_completed",
+  "is_identity_completed",
+  "is_vehicle_completed",
+  "is_bank_completed",
+  "is_submitted",
+  "status",
+  "joining_date",
+  "overall_rating",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "authentication_section",
+   "fieldtype": "Section Break",
+   "label": "Authentication"
+  },
+  {
+   "fieldname": "mobile_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Mobile Number",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "fcm_token",
+   "fieldtype": "Long Text",
+   "label": "FCM Token"
+  },
+  {
+   "default": "0",
+   "fieldname": "existing",
+   "fieldtype": "Check",
+   "label": "Is Existing Rider"
+  },
+  {
+   "default": "0",
+   "fieldname": "otp_count",
+   "fieldtype": "Int",
+   "label": "OTP Count"
+  },
+  {
+   "fieldname": "otp_date",
+   "fieldtype": "Date",
+   "label": "OTP Date"
+  },
+  {
+   "fieldname": "personal_details_section",
+   "fieldtype": "Section Break",
+   "label": "Personal Details - Onboarding Step 1"
+  },
+  {
+   "fieldname": "first_name",
+   "fieldtype": "Data",
+   "label": "First Name"
+  },
+  {
+   "fieldname": "last_name",
+   "fieldtype": "Data",
+   "label": "Last Name"
+  },
+  {
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "label": "Full Name"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Attach",
+   "label": "Email"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone"
+  },
+  {
+   "fieldname": "profile_photo",
+   "fieldtype": "Attach",
+   "label": "Profile Photo"
+  },
+  {
+   "fieldname": "address_section",
+   "fieldtype": "Section Break",
+   "label": "Address"
+  },
+  {
+   "fieldname": "building_flat_no",
+   "fieldtype": "Data",
+   "label": "Building / Flat No"
+  },
+  {
+   "fieldname": "landmark",
+   "fieldtype": "Data",
+   "label": "Landmark"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State"
+  },
+  {
+   "fieldname": "pincode",
+   "fieldtype": "Data",
+   "label": "Pincode"
+  },
+  {
+   "fieldname": "location_tracking_section",
+   "fieldtype": "Section Break",
+   "label": "Location Tracking"
+  },
+  {
+   "fieldname": "last_lat",
+   "fieldtype": "Float",
+   "label": "Last Latitude",
+   "precision": "8",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_lng",
+   "fieldtype": "Float",
+   "label": "Last Longitude",
+   "precision": "8",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_location_updated_at",
+   "fieldtype": "Datetime",
+   "label": "Last Location Updated At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "qr_attendance_section",
+   "fieldtype": "Section Break",
+   "label": "QR Attendance & Online Status"
+  },
+  {
+   "fieldname": "is_online",
+   "fieldtype": "Check",
+   "label": "Is Online",
+   "default": 0,
+   "read_only": 0
+  },
+  {
+   "fieldname": "qr_verified_at",
+   "fieldtype": "Datetime",
+   "label": "QR Verified At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_online_at",
+   "fieldtype": "Datetime",
+   "label": "Last Online At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active (Toggle State)",
+   "default": 0,
+   "read_only": 0
+  },
+  {
+   "fieldname": "toggle_on_off_count",
+   "fieldtype": "Int",
+   "label": "Toggle Count Today",
+   "default": 0,
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_toggle_at",
+   "fieldtype": "Datetime",
+   "label": "Last Toggle At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "onboarding_status_section",
+   "fieldtype": "Section Break",
+   "label": "Onboarding Status"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_personal_completed",
+   "fieldtype": "Check",
+   "label": "Step 1 - Personal Details Completed"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_identity_completed",
+   "fieldtype": "Check",
+   "label": "Step 2 - Identity Verification Completed"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_vehicle_completed",
+   "fieldtype": "Check",
+   "label": "Step 3 - Vehicle Information Completed"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_bank_completed",
+   "fieldtype": "Check",
+   "label": "Step 4 - Bank Details Completed"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_submitted",
+   "fieldtype": "Check",
+   "label": "Onboarding Submitted",
+   "read_only": 1
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Rider Status",
+   "options": "Active\nInactive\nSuspended\nOnboarding Pending"
+  },
+  {
+   "fieldname": "joining_date",
+   "fieldtype": "Date",
+   "label": "Joining Date"
+  },
+  {
+   "fieldname": "overall_rating",
+   "fieldtype": "Float",
+   "label": "Overall Rating",
+   "precision": "2",
+   "read_only": 1,
+   "default": 0
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Rider",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Rider Documents",
+   "link_fieldname": "rider_id"
+  }
+ ],
+ "modified": "2026-04-14 18:08:43.877752",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Rider",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "All"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

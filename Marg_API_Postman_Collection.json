@@ -1,0 +1,131 @@
+{
+	"info": {
+		"_postman_id": "marg-erp-poc-collection",
+		"name": "Marg ERP Integration - POC Testing",
+		"description": "Test suite for Marg B2C APIs\n\nAll responses are encrypted. To decrypt:\n1. Copy the raw response body (base64 string)\n2. Run: python decrypt_marg_response.py \"<response>\" \"CJ4IJ1O85Q7Y\"\n\nOr use the Test tab script in each request to auto-decrypt.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. MargMST2017 - Pull Product Master",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"CompanyCode\": \"TESTCOMPANY\",\n    \"MargID\": \"230965\",\n    \"Datetime\": \"\",\n    \"index\": \"0\"\n}"
+				},
+				"url": {
+					"raw": "https://corporate.margerp.com/api/eOnlineData/MargMST2017",
+					"protocol": "https",
+					"host": [
+						"corporate",
+						"margerp",
+						"com"
+					],
+					"path": [
+						"api",
+						"eOnlineData",
+						"MargMST2017"
+					]
+				},
+				"description": "Fetch product master data from Marg.\n\n**Parameters:**\n- `Datetime`: ISO timestamp for delta sync. Empty = full pull.\n- `index`: Pagination index (0 = first page, 1 = second page, etc.)\n\n**Response:** Encrypted base64 string containing JSON array of products.\n\n**Sample product fields:**\n```json\n{\n  \"ItemCode\": \"12345\",\n  \"ItemName\": \"Paracetamol 500mg\",\n  \"BrandName\": \"ABC Pharma\",\n  \"OpeningQty\": \"100\",\n  \"MRP\": \"50.00\",\n  \"PackUnit\": \"Strip\",\n  \"HSNCode\": \"30049099\"\n}\n```"
+			},
+			"response": []
+		},
+		{
+			"name": "2. InsertOrderDetailB2C - Push Order",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"OrderID\": \"\",\n    \"OrderNo\": \"TEST-ORD-001\",\n    \"Partycode\": \"AEEV\",\n    \"CustomerID\": \"CUST123\",\n    \"MargID\": \"230965\",\n    \"Type\": \"C\",\n    \"Sid\": \"001\",\n    \"ProductCode\": \"29,123,5432,\",\n    \"Quantity\": \"2,1,3,\",\n    \"Free\": \"0\",\n    \"Lat\": \"\",\n    \"Lng\": \"\",\n    \"Address\": \"101, MG Road, Jaipur, 302001\",\n    \"GpsID\": \"0\",\n    \"UserType\": \"1\",\n    \"Points\": \"0.00\",\n    \"Discounts\": \"0\",\n    \"Transport\": \"\",\n    \"Delivery\": \"\",\n    \"Bankname\": \"\",\n    \"BankAdd1\": \"\",\n    \"BankAdd2\": \"\",\n    \"shipname\": \"\",\n    \"shipAdd1\": \"\",\n    \"shipAdd2\": \"\",\n    \"shipAdd3\": \"\",\n    \"paymentmode\": \"2\",\n    \"paymentmodeAmount\": \"599.00\",\n    \"payment_remarks\": \"\",\n    \"order_remarks\": \"Test order from Postman\",\n    \"CustName\": \"John Doe\",\n    \"CustMobile\": \"9876543210\",\n    \"DoctorName\": \"\",\n    \"DoctorMobile\": \"\",\n    \"CompanyCode\": \"TESTCOMPANY\",\n    \"OrderFrom\": \"TESTCOMPANY\"\n}"
+				},
+				"url": {
+					"raw": "https://corporate.margerp.com/api/eOnlineData/InsertOrderDetailB2C",
+					"protocol": "https",
+					"host": [
+						"corporate",
+						"margerp",
+						"com"
+					],
+					"path": [
+						"api",
+						"eOnlineData",
+						"InsertOrderDetailB2C"
+					]
+				},
+				"description": "Push a new order to Marg.\n\n**Key Parameters:**\n- `OrderNo`: Your internal order reference\n- `Partycode`: Marg customer party code (B2C generic or per-customer)\n- `Sid`: Salesman/store ID\n- `ProductCode`: Comma-separated Marg ItemCodes (trailing comma required)\n- `Quantity`: Comma-separated quantities matching ProductCode order\n- `paymentmode`: 1=Cash, 2=Online, 3=Card, 4=Wallet\n\n**Response:** Encrypted base64 string with Marg's order reference.\n\n**Sample response (decrypted):**\n```json\n{\n  \"OrderID\": \"MARG-12345\",\n  \"Status\": \"Success\",\n  \"Message\": \"Order created successfully\"\n}\n```"
+			},
+			"response": []
+		},
+		{
+			"name": "3. LiveOrderDispatchStatus2017 - Check Dispatch",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"CompanyCode\": \"TESTCOMPANY\",\n    \"MargID\": \"230965\",\n    \"SalesmanID\": \"001\",\n    \"Type\": \"S\",\n    \"Datetime\": \"\",\n    \"index\": \"0\"\n}"
+				},
+				"url": {
+					"raw": "https://corporate.margerp.com/api/eOnlineData/LiveOrderDispatchStatus2017",
+					"protocol": "https",
+					"host": [
+						"corporate",
+						"margerp",
+						"com"
+					],
+					"path": [
+						"api",
+						"eOnlineData",
+						"LiveOrderDispatchStatus2017"
+					]
+				},
+				"description": "Poll dispatch status for orders.\n\n**Parameters:**\n- `SalesmanID`: Salesman/store ID to filter orders\n- `Type`: \"S\" for sales orders\n- `Datetime`: ISO timestamp for delta fetch. Empty = full list.\n- `index`: Pagination index\n\n**Response:** Encrypted base64 string containing array of dispatch records.\n\n**Sample record (decrypted):**\n```json\n{\n  \"OrderID\": \"MARG-12345\",\n  \"OrderNo\": \"TEST-ORD-001\",\n  \"Status\": \"Dispatched\",\n  \"DispatchDate\": \"2026-06-05T10:30:00\",\n  \"CustomerName\": \"John Doe\"\n}\n```"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "https://corporate.margerp.com/api/eOnlineData",
+			"type": "string"
+		},
+		{
+			"key": "company_code",
+			"value": "TESTCOMPANY",
+			"type": "string"
+		},
+		{
+			"key": "marg_id",
+			"value": "230965",
+			"type": "string"
+		},
+		{
+			"key": "decryption_key",
+			"value": "CJ4IJ1O85Q7Y",
+			"type": "string"
+		}
+	]
+}

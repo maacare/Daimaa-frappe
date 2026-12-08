@@ -1,0 +1,14 @@
+{
+  "creation": "2026-04-15 17:00:00.000000",
+  "doctype": "Page",
+  "idx": 0,
+  "modified": "2026-04-15 17:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Sindhiapp",
+  "name": "rider-attendance-report",
+  "owner": "Administrator",
+  "page_length": 0,
+  "published": 1,
+  "title": "Rider Attendance Report",
+  "description": "View detailed rider attendance and toggle history"
+}

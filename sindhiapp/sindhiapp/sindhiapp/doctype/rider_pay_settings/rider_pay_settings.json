@@ -1,0 +1,108 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "PAY-SETTINGS-.#####",
+ "creation": "2026-04-13 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "settings_name",
+  "pay_settings_section",
+  "fixed_weekly_pay",
+  "base_pay_per_km",
+  "return_pay_per_km",
+  "column_break_1",
+  "distance_source",
+  "is_active"
+ ],
+ "fields": [
+  {
+   "fieldname": "settings_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Settings Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "pay_settings_section",
+   "fieldtype": "Section Break",
+   "label": "Fixed Weekly Pay & Base Pay"
+  },
+  {
+   "default": "2250",
+   "description": "Fixed weekly salary for riders",
+   "fieldname": "fixed_weekly_pay",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Fixed Weekly Pay",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "default": "4",
+   "description": "Pay rate per kilometer delivered",
+   "fieldname": "base_pay_per_km",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Base Pay per KM (Forward)",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "default": "2",
+   "description": "Pay rate per kilometer for return/backward ride",
+   "fieldname": "return_pay_per_km",
+   "fieldtype": "Currency",
+   "in_list_view": 0,
+   "label": "Base Pay per KM (Return/Backward)",
+   "precision": "2",
+   "reqd": 0
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Google Maps API",
+   "description": "Source for calculating delivery distance",
+   "fieldname": "distance_source",
+   "fieldtype": "Select",
+   "label": "Distance Source",
+   "options": "Google Maps API\nManual Entry\nGPS Tracking"
+  },
+  {
+   "default": "1",
+   "description": "Only one settings can be active at a time",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Active"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-04-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Rider Pay Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

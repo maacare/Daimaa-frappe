@@ -1,0 +1,63 @@
+{
+  "actions": [],
+  "creation": "2026-05-22T00:00:00.000000",
+  "doctype": "DocType",
+  "document_type": "Document",
+  "engine": "InnoDB",
+  "istable": 1,
+  "field_order": [
+    "delivery_date",
+    "status",
+    "order_id",
+    "amount",
+    "item_count"
+  ],
+  "fields": [
+    {
+      "fieldname": "delivery_date",
+      "fieldtype": "Date",
+      "label": "Delivery Date",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "upcoming\ndelivered\ncancelled",
+      "default": "upcoming",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "order_id",
+      "fieldtype": "Data",
+      "label": "Order ID",
+      "read_only": 1,
+      "in_list_view": 1,
+      "description": "Linked Order created 4 days before delivery date"
+    },
+    {
+      "fieldname": "amount",
+      "fieldtype": "Currency",
+      "label": "Amount",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "item_count",
+      "fieldtype": "Int",
+      "label": "Item Count",
+      "read_only": 1,
+      "default": "1"
+    }
+  ],
+  "modified": "2026-05-22T00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Sindhiapp",
+  "name": "Subscription Delivery",
+  "owner": "Administrator",
+  "permissions": [],
+  "sort_field": "delivery_date",
+  "sort_order": "ASC"
+}

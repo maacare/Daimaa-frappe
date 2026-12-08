@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include sindhiapp *.css
+recursive-include sindhiapp *.csv
+recursive-include sindhiapp *.html
+recursive-include sindhiapp *.ico
+recursive-include sindhiapp *.js
+recursive-include sindhiapp *.json
+recursive-include sindhiapp *.md
+recursive-include sindhiapp *.png
+recursive-include sindhiapp *.py
+recursive-include sindhiapp *.svg
+recursive-include sindhiapp *.txt
+recursive-exclude sindhiapp *.pyc

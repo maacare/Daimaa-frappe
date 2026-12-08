@@ -1,0 +1,553 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "PAY.YY.MM.-.#####",
+ "creation": "2026-04-15 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "rider_section",
+  "rider_id",
+  "rider_name",
+  "city",
+  "column_break_1",
+  "period",
+  "month",
+  "week_number",
+  "week_start_date",
+  "week_end_date",
+  "fixed_amount_section",
+  "fixed_amount",
+  "distance_section",
+  "distance_km",
+  "rate_per_km",
+  "column_break_dist",
+  "distance_earning",
+  "incentive_section",
+  "deliveries_completed",
+  "deliveries_target",
+  "column_break_inc",
+  "next_milestone_amount",
+  "weekly_incentive",
+  "bonus_section",
+  "ontime_deliveries",
+  "ontime_rate_per_delivery",
+  "ontime_bonus",
+  "column_break_bonus1",
+  "shift_type",
+  "shift_hours",
+  "shift_bonus",
+  "column_break_bonus2",
+  "average_rating",
+  "total_reviews",
+  "rating_bonus",
+  "other_earnings_section",
+  "referral_count",
+  "referral_incentive",
+  "column_break_other",
+  "cash_settlement",
+  "deduction_section",
+  "leave_deduction",
+  "leave_count_this_week",
+  "cumulative_leaves_month",
+  "leave_deduction_breakdown",
+  "leave_deduction_is_manual",
+  "cash_mismatch_deduction",
+  "other_deduction",
+  "column_break_ded",
+  "store_manager_deduction",
+  "deduction_reason",
+  "total_deductions",
+  "summary_section",
+  "base_pay",
+  "incentives",
+  "bonuses",
+  "column_break_sum",
+  "deductions",
+  "net_payout",
+  "order_details_section",
+  "total_orders",
+  "total_distance_km",
+  "payment_section",
+  "status",
+  "payment_method",
+  "account_details",
+  "column_break_4",
+  "scheduled_date",
+  "processed_date",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "rider_section",
+   "fieldtype": "Section Break",
+   "label": "Rider Information"
+  },
+  {
+   "fieldname": "rider_id",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Rider ID",
+   "options": "Rider",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "rider_id.full_name",
+   "fieldname": "rider_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Rider Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "rider_id.city",
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "City",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "period",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Period",
+   "options": "Week 1\nWeek 2\nWeek 3\nWeek 4",
+   "reqd": 1
+  },
+  {
+   "fieldname": "month",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Month",
+   "options": "Jan 2026\nFeb 2026\nMar 2026\nApr 2026\nMay 2026\nJun 2026\nJul 2026\nAug 2026\nSep 2026\nOct 2026\nNov 2026\nDec 2026\nJan 2027\nFeb 2027\nMar 2027\nApr 2027\nMay 2027\nJun 2027\nJul 2027\nAug 2027\nSep 2027\nOct 2027\nNov 2027\nDec 2027",
+   "default": "Apr 2026",
+   "description": "Select month and year"
+  },
+  {
+   "default": "1",
+   "fieldname": "week_number",
+   "fieldtype": "Int",
+   "label": "Week Number"
+  },
+  {
+   "fieldname": "week_start_date",
+   "fieldtype": "Date",
+   "label": "Week Start Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "week_end_date",
+   "fieldtype": "Date",
+   "label": "Week End Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fixed_amount_section",
+   "fieldtype": "Section Break",
+   "label": "Fixed Amount"
+  },
+  {
+   "default": "0",
+   "fieldname": "fixed_amount",
+   "fieldtype": "Currency",
+   "label": "Fixed Amount",
+   "precision": "2"
+  },
+  {
+   "fieldname": "distance_section",
+   "fieldtype": "Section Break",
+   "label": "Distance Earnings"
+  },
+  {
+   "default": "0",
+   "fieldname": "distance_km",
+   "fieldtype": "Float",
+   "label": "Distance Travelled (KM)",
+   "precision": "2"
+  },
+  {
+   "default": "4",
+   "fieldname": "rate_per_km",
+   "fieldtype": "Currency",
+   "label": "Rate per KM",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_dist",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "distance_earning",
+   "fieldtype": "Currency",
+   "label": "Distance Earning",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "incentive_section",
+   "fieldtype": "Section Break",
+   "label": "Delivery Incentive Progress"
+  },
+  {
+   "default": "0",
+   "fieldname": "deliveries_completed",
+   "fieldtype": "Int",
+   "label": "Deliveries Completed"
+  },
+  {
+   "default": "90",
+   "fieldname": "deliveries_target",
+   "fieldtype": "Int",
+   "label": "Deliveries Target"
+  },
+  {
+   "fieldname": "column_break_inc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "next_milestone_amount",
+   "fieldtype": "Currency",
+   "label": "Next Milestone Amount",
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "weekly_incentive",
+   "fieldtype": "Currency",
+   "label": "Weekly Incentive",
+   "precision": "2"
+  },
+  {
+   "fieldname": "bonus_section",
+   "fieldtype": "Section Break",
+   "label": "Bonuses"
+  },
+  {
+   "default": "0",
+   "fieldname": "ontime_deliveries",
+   "fieldtype": "Int",
+   "label": "On-Time Deliveries"
+  },
+  {
+   "default": "5",
+   "fieldname": "ontime_rate_per_delivery",
+   "fieldtype": "Currency",
+   "label": "Rate per Delivery",
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "ontime_bonus",
+   "fieldtype": "Currency",
+   "label": "On-Time Bonus",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_bonus1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "shift_type",
+   "fieldtype": "Data",
+   "label": "Shift Type"
+  },
+  {
+   "default": "0",
+   "fieldname": "shift_hours",
+   "fieldtype": "Float",
+   "label": "Shift Hours",
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "shift_bonus",
+   "fieldtype": "Currency",
+   "label": "Shift Bonus",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_bonus2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "average_rating",
+   "fieldtype": "Float",
+   "label": "Average Rating",
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_reviews",
+   "fieldtype": "Int",
+   "label": "Total Reviews"
+  },
+  {
+   "default": "0",
+   "fieldname": "rating_bonus",
+   "fieldtype": "Currency",
+   "label": "Rating Bonus",
+   "precision": "2"
+  },
+  {
+   "fieldname": "other_earnings_section",
+   "fieldtype": "Section Break",
+   "label": "Other Earnings"
+  },
+  {
+   "default": "0",
+   "fieldname": "referral_count",
+   "fieldtype": "Int",
+   "label": "Referral Count"
+  },
+  {
+   "default": "0",
+   "fieldname": "referral_incentive",
+   "fieldtype": "Currency",
+   "label": "Referral Incentive",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_other",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "cash_settlement",
+   "fieldtype": "Currency",
+   "label": "Cash Settlement",
+   "precision": "2"
+  },
+  {
+   "fieldname": "deduction_section",
+   "fieldtype": "Section Break",
+   "label": "Deductions"
+  },
+  {
+   "default": "0",
+   "fieldname": "leave_deduction",
+   "fieldtype": "Currency",
+   "label": "Leave Deduction",
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "leave_count_this_week",
+   "fieldtype": "Float",
+   "label": "Leaves This Week",
+   "precision": "1",
+   "read_only": 1,
+   "description": "Number of leaves (Full/Half Day) in this payout week"
+  },
+  {
+   "default": "0",
+   "fieldname": "cumulative_leaves_month",
+   "fieldtype": "Float",
+   "label": "Cumulative Leaves (Month)",
+   "precision": "1",
+   "read_only": 1,
+   "description": "Total leaves taken this month up to end of this payout week"
+  },
+  {
+   "fieldname": "leave_deduction_breakdown",
+   "fieldtype": "Small Text",
+   "label": "Leave Deduction Breakdown",
+   "read_only": 1,
+   "description": "JSON: per-day leave deduction details"
+  },
+  {
+   "default": "0",
+   "fieldname": "leave_deduction_is_manual",
+   "fieldtype": "Check",
+   "label": "Leave Deduction Manually Overridden",
+   "description": "When checked, auto-calculation is bypassed and admin's value is used"
+  },
+  {
+   "default": "0",
+   "fieldname": "cash_mismatch_deduction",
+   "fieldtype": "Currency",
+   "label": "Cash Mismatch",
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "other_deduction",
+   "fieldtype": "Currency",
+   "label": "Other Deduction",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_ded",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "store_manager_deduction",
+   "fieldtype": "Currency",
+   "label": "Deduction by Store Manager",
+   "precision": "2"
+  },
+  {
+   "fieldname": "deduction_reason",
+   "fieldtype": "Small Text",
+   "label": "Deduction Reason"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_deductions",
+   "fieldtype": "Currency",
+   "label": "Total Deductions",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "summary_section",
+   "fieldtype": "Section Break",
+   "label": "Summary"
+  },
+  {
+   "default": "0",
+   "fieldname": "base_pay",
+   "fieldtype": "Currency",
+   "label": "Base Pay",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "incentives",
+   "fieldtype": "Currency",
+   "label": "Incentives",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "bonuses",
+   "fieldtype": "Currency",
+   "label": "Bonuses",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_sum",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "deductions",
+   "fieldtype": "Currency",
+   "label": "Deductions",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "net_payout",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Net Payout",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "order_details_section",
+   "fieldtype": "Section Break",
+   "label": "Order Details"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_orders",
+   "fieldtype": "Int",
+   "label": "Total Orders"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_distance_km",
+   "fieldtype": "Float",
+   "label": "Total Distance (KM)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "payment_section",
+   "fieldtype": "Section Break",
+   "label": "Payment Details"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nPending\nCompleted"
+  },
+  {
+   "fieldname": "payment_method",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Payment Method",
+   "options": "\nBank Transfer\nUPI\nCash"
+  },
+  {
+   "fieldname": "account_details",
+   "fieldtype": "Data",
+   "label": "Account Details"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "scheduled_date",
+   "fieldtype": "Date",
+   "label": "Scheduled Date"
+  },
+  {
+   "fieldname": "processed_date",
+   "fieldtype": "Date",
+   "label": "Processed Date"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-15 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Rider Payout",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

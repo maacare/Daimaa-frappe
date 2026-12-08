@@ -1,0 +1,70 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-04-01 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "self_pickup_section",
+  "self_pickup_enabled",
+  "self_pickup_title",
+  "column_break_pickup",
+  "self_pickup_delivery_charge"
+ ],
+ "fields": [
+  {
+   "fieldname": "self_pickup_section",
+   "fieldtype": "Section Break",
+   "label": "Self Pickup Slot Configuration"
+  },
+  {
+   "default": "1",
+   "fieldname": "self_pickup_enabled",
+   "fieldtype": "Check",
+   "label": "Enable Self Pickup"
+  },
+  {
+   "default": "10AM - 07PM",
+   "fieldname": "self_pickup_title",
+   "fieldtype": "Data",
+   "label": "Self Pickup Time",
+   "description": "Time slot shown to customers (e.g. 10AM - 07PM)"
+  },
+  {
+   "fieldname": "column_break_pickup",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "self_pickup_delivery_charge",
+   "fieldtype": "Int",
+   "label": "Self Pickup Delivery Charge",
+   "description": "Delivery charge for self pickup (usually 0)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-04-02 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sindhiapp",
+ "name": "Store Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

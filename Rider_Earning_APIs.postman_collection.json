@@ -1,0 +1,258 @@
+{
+  "info": {
+    "name": "Rider Earning History APIs",
+    "description": "Week-wise and Day-wise earning APIs for Rider Mobile App",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Get Week-Wise Earnings",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "token {{api_token}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/method/sindhiapp.rider.rider_earnings_api.get_rider_week_wise_earnings?rider_id=RIDER-001&num_weeks=4",
+          "host": ["{{base_url}}"],
+          "path": [
+            "api",
+            "method",
+            "sindhiapp.rider.rider_earnings_api.get_rider_week_wise_earnings"
+          ],
+          "query": [
+            {
+              "key": "rider_id",
+              "value": "RIDER-001",
+              "description": "Rider ID (required)"
+            },
+            {
+              "key": "num_weeks",
+              "value": "4",
+              "description": "Number of past weeks to fetch (default: 4)"
+            }
+          ]
+        },
+        "description": "Fetches week-wise earning history for the last N weeks.\n\nResponse includes:\n- Payout schedule settings (week start/end days)\n- Current week summary\n- Array of all weeks with earnings breakdown\n\nEach week includes:\n- total_earned, fixed_amount, incentives, per_km_earning\n- spr_bonus, rating_bonus, refer_earn, deductions\n- total_deliveries, total_distance_km, ontime_deliveries"
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/method/sindhiapp.rider.rider_earnings_api.get_rider_week_wise_earnings?rider_id=RIDER-001&num_weeks=4",
+              "host": ["{{base_url}}"],
+              "path": [
+                "api",
+                "method",
+                "sindhiapp.rider.rider_earnings_api.get_rider_week_wise_earnings"
+              ],
+              "query": [
+                {
+                  "key": "rider_id",
+                  "value": "RIDER-001"
+                },
+                {
+                  "key": "num_weeks",
+                  "value": "4"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"success\",\n  \"data\": {\n    \"payout_schedule\": {\n      \"week_start_day\": \"Monday\",\n      \"week_end_day\": \"Sunday\",\n      \"payout_start_time\": \"00:00:00\",\n      \"payout_end_time\": \"23:59:00\"\n    },\n    \"current_week\": {\n      \"week_number\": 17,\n      \"week_label\": \"Week 17 (20 - 26 Apr)\",\n      \"week_start_date\": \"2026-04-20\",\n      \"week_end_date\": \"2026-04-26\",\n      \"total_earned\": 3450,\n      \"fixed_amount\": 100,\n      \"incentives\": 442,\n      \"per_km_earning\": 1000,\n      \"spr_bonus\": 100,\n      \"rating_bonus\": 100,\n      \"refer_earn\": 1000,\n      \"deductions\": 0,\n      \"total_deliveries\": 72,\n      \"total_distance_km\": 127.5,\n      \"ontime_deliveries\": 65,\n      \"is_current_week\": true\n    },\n    \"weeks\": [\n      {\n        \"week_number\": 17,\n        \"week_label\": \"Week 17 (20 - 26 Apr)\",\n        \"total_earned\": 3450,\n        \"is_current_week\": true\n      },\n      {\n        \"week_number\": 16,\n        \"week_label\": \"Week 16 (13 - 19 Apr)\",\n        \"total_earned\": 2850,\n        \"is_current_week\": false\n      }\n    ],\n    \"rider_id\": \"RIDER-001\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "2. Get Day-Wise Earnings (Current Week)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "token {{api_token}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/method/sindhiapp.rider.rider_earnings_api.get_rider_day_wise_earnings?rider_id=RIDER-001",
+          "host": ["{{base_url}}"],
+          "path": [
+            "api",
+            "method",
+            "sindhiapp.rider.rider_earnings_api.get_rider_day_wise_earnings"
+          ],
+          "query": [
+            {
+              "key": "rider_id",
+              "value": "RIDER-001",
+              "description": "Rider ID (required)"
+            },
+            {
+              "key": "week_number",
+              "value": "",
+              "description": "Week number (optional, defaults to current week)",
+              "disabled": true
+            },
+            {
+              "key": "year",
+              "value": "",
+              "description": "Year (optional, defaults to current year)",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "Fetches day-wise earning breakdown for current week.\n\nResponse includes:\n- Payout schedule settings\n- Week summary (total deliveries, total km)\n- Daily earnings array with date, day, deliveries, distance, amount"
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/method/sindhiapp.rider.rider_earnings_api.get_rider_day_wise_earnings?rider_id=RIDER-001",
+              "host": ["{{base_url}}"],
+              "path": [
+                "api",
+                "method",
+                "sindhiapp.rider.rider_earnings_api.get_rider_day_wise_earnings"
+              ],
+              "query": [
+                {
+                  "key": "rider_id",
+                  "value": "RIDER-001"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"success\",\n  \"data\": {\n    \"payout_schedule\": {\n      \"week_start_day\": \"Monday\",\n      \"week_end_day\": \"Sunday\"\n    },\n    \"week_info\": {\n      \"week_number\": 17,\n      \"week_start_date\": \"2026-04-20\",\n      \"week_end_date\": \"2026-04-26\",\n      \"total_deliveries\": 72,\n      \"total_km\": \"127.5 KM\",\n      \"base_pay_per_km\": 4\n    },\n    \"daily_earnings\": [\n      {\n        \"date\": \"23 Apr 2026\",\n        \"day\": \"Thursday\",\n        \"deliveries\": 12,\n        \"distance_km\": \"38.5 KM\",\n        \"ontime_deliveries\": 11,\n        \"amount\": 720\n      },\n      {\n        \"date\": \"22 Apr 2026\",\n        \"day\": \"Wednesday\",\n        \"deliveries\": 14,\n        \"distance_km\": \"42 KM\",\n        \"ontime_deliveries\": 13,\n        \"amount\": 720\n      }\n    ],\n    \"rider_id\": \"RIDER-001\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "3. Get Day-Wise Earnings (Specific Week)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "token {{api_token}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/method/sindhiapp.rider.rider_earnings_api.get_rider_day_wise_earnings?rider_id=RIDER-001&week_number=16&year=2026",
+          "host": ["{{base_url}}"],
+          "path": [
+            "api",
+            "method",
+            "sindhiapp.rider.rider_earnings_api.get_rider_day_wise_earnings"
+          ],
+          "query": [
+            {
+              "key": "rider_id",
+              "value": "RIDER-001",
+              "description": "Rider ID (required)"
+            },
+            {
+              "key": "week_number",
+              "value": "16",
+              "description": "Week number (1-52)"
+            },
+            {
+              "key": "year",
+              "value": "2026",
+              "description": "Year (e.g., 2026)"
+            }
+          ]
+        },
+        "description": "Fetches day-wise earning breakdown for a specific week number and year.\n\nUseful for viewing past weeks when user clicks on a week tab."
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test(\"Status code is 200\", function() {",
+          "    pm.response.to.have.status(200);",
+          "});",
+          "",
+          "pm.test(\"Response type is success\", function() {",
+          "    var jsonData = pm.response.json();",
+          "    pm.expect(jsonData.type).to.eql(\"success\");",
+          "});"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "api_token",
+      "value": "your_api_token_here",
+      "type": "string"
+    }
+  ]
+}
